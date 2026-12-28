@@ -5,6 +5,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
+import android.content.pm.PackageManager;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
@@ -37,7 +38,7 @@ public final class FmRadio {
     private static final String KEY_LAST = "last";
     private static final String SERVICE = PACKAGE + ".service.FMPlugService";
     private static final String DESCRIPTOR = PACKAGE + ".IRadioServiceAPI";
-    // Nummern der Befehle in IRadioServiceAPI, aus der App Version V.1.0.2409121625.
+    // Nummern der Befehle in IRadioServiceAPI, aus der App Version V.1.0.2409121625. Siehe RadioVersion.
     private static final int NEXT_BAND = 5;
     /** Heißt beim Hersteller "SeekDown", sucht aber zur höheren Frequenz. */
     private static final int SEEK_HIGHER = 9;
@@ -78,6 +79,19 @@ public final class FmRadio {
             instance = new FmRadio(context);
         }
         return instance;
+    }
+
+    /** true, wenn die eigene Radio-Seite diese App ersetzt. Unbekannte Fassungen öffnen sich selbst. */
+    public static boolean replaces(Context context, ComponentName app) {
+        return PACKAGE.equals(app.getPackageName()) && isKnown(context);
+    }
+
+    private static boolean isKnown(Context context) {
+        try {
+            return RadioVersion.isKnown(context.getPackageManager().getPackageInfo(PACKAGE, 0).versionName);
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 
     public State state() {
@@ -123,6 +137,10 @@ public final class FmRadio {
             return;
         }
         if (state == State.CONNECTING) {
+            return;
+        }
+        if (!isKnown(context)) {
+            disconnect(State.FAILED); // Falsche Nummern lösen beim Radio andere Befehle aus.
             return;
         }
         if (worker == null) {

@@ -12,6 +12,7 @@ android {
         minSdk = 21
         targetSdk = 31
         versionCode = 1
-        versionName = 'attrappe'
+        // Mit -PradioVersion=V.1.0.202606171039-mt8163-beta lässt sich neuere Firmware nachstellen.
+        versionName = findProperty('radioVersion') ?: 'V.1.0.2409121625'
     }
 }

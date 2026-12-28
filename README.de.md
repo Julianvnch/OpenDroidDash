@@ -35,10 +35,11 @@ Entscheidend ist das Tablet, nicht das Auto. Dasselbe Tablet wird unter vielen M
 | **Junsun V1 Pro** (MT8163) | Gleiche Plattform. Unter dem Namen gibt es auch Geräte mit anderem Chip |
 | **ESSGOO** mit Build-Nummer `AJ_…` | Gleiche Plattform |
 | **Geräte ohne Marke** mit MT8163 und `AJ_…` | Gleiche Plattform |
-| **Junsun V1 Plus** (UIS8581A) | Anderer Chip, darunter aber dieselben Apps für Radio und Telefon |
+| **Junsun V1 Plus** (UIS8581A) | Anderer Chip, verwandte Apps für Radio und Telefon. Unsere Radioseite nur bis Firmware vom November 2025 |
 
 Ausprobiert ist bisher nur das AWESAFE. Die anderen sind laut Berichten ihrer Besitzer genauso aufgebaut, deshalb haben dort auch
-die Radio- und die Telefonseite gute Chancen. Wenn du eins hast, [schreib bitte, wie es lief](https://github.com/Julianvnch/OpenDroidDash/issues/new?template=problem.md).
+die Radio- und die Telefonseite gute Chancen. Ist die Radio-App eines Geräts neuer als die uns bekannten, öffnet OpenDroidDash
+diese App statt der eigenen Radioseite. Wenn du eins hast, [schreib bitte, wie es lief](https://github.com/Julianvnch/OpenDroidDash/issues/new?template=problem.md).
 
 **Gehört deins dazu?** Öffne die Android-Einstellungen des Geräts und dort die Seite über das Gerät. Es passt, wenn als Plattform
 `MT8163` steht, die Build-Nummer mit `AJ_` beginnt und die MCU-Version mit `CVD1810-WJ`. Beim V1 Plus stehen dort andere Werte. Quellen und Einzelheiten:

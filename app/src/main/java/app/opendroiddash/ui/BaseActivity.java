@@ -164,7 +164,7 @@ public abstract class BaseActivity extends Activity {
             openPage(RoadsActivity.class);
         } else if (content.function == Field.Function.STOPWATCH) {
             openPage(StopwatchActivity.class);
-        } else if (content.app != null && FmRadio.PACKAGE.equals(content.app.getPackageName())) {
+        } else if (content.app != null && FmRadio.replaces(this, content.app)) {
             openPage(RadioActivity.class);
         } else if (content.app != null && PhoneActivity.replaces(this, content.app)) {
             openPage(PhoneActivity.class);

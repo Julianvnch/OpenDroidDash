@@ -10,7 +10,7 @@ Head units often claim a newer Android than they have. Settings > System > Diagn
 |---|---|
 | Speed, map, trips, My roads, fuel log, stopwatch | any unit with GPS |
 | Music, equalizer | any unit, the equalizer only if the vendor offers Android's |
-| Radio page | units with the radio app `com.hcn.autoradio` |
+| Radio page | units with the radio app `com.hcn.autoradio`, [up to November 2025](#units-built-the-same-way) |
 | Phone page | units with the Bluetooth service `com.hcn.bluetoothservice` |
 | CarPlay field | recognises ZLINK, everything else can be assigned by hand |
 | Track titles | apps that report their playback to Android. Some CarPlay apps do not |
@@ -39,15 +39,21 @@ the device in the Android settings: platform `MT8163`, a build number starting w
 | Junsun, 1280 × 720 | `AJ_2025.10.11` | `CVD1810-WJ_23.12.12_399` | [forum post](https://www.elektroda.pl/rtvforum/topic4158379.html) |
 | ESSGOO, 4 GB | `AJ_2024.12.19.11_3_2424` | `CVD1810-WJ_23.12.12_399` | [forum post](https://xdaforums.com/t/essgoo-aj_2024-12-19-android-14-head-unit.4717901/). It does not name the chip |
 | No brand, in a Mercedes, 1024 × 600 | `AJ_2024.12.19.11_3_2224` | `CVD1810-WJ_24.04.24_399` | [forum post](https://xdaforums.com/t/request-for-stable-firmware-for-mt8163-mercedes-head-unit.4761468/) |
-| Junsun V1 Plus, chip UIS8581A | `UIS8581_ZE_2026.03.17.12_6` | `ZA001-24.07.04_409` | [owner's report](https://github.com/edman01/radio-plus-open/issues/18). Another chip, but the same `com.hcn` apps |
+| Junsun V1 Plus, chip UIS8581A | `UIS8581_ZE_2026.03.17.12_6` | `ZA001-24.07.04_409` | [owner's report](https://github.com/edman01/radio-plus-open/issues/18). Another chip, also with `com.hcn` apps. With this firmware, Radio opens the vendor's app |
 
 Apart from the AWESAFE, nobody has tried OpenDroidDash on these units. Brands change what is inside without changing the name, so
 compare the three values and not the brand.
 
-**Newer firmware:** On MT8163 units the vendor's radio app uses
-[other command numbers](https://github.com/edman01/radio-plus-open/blob/main/docs/COMPATIBILITY.md) in builds from 2026, seen in `AJ_2026.07.15` and `AJ_2026.10.16`. OpenDroidDash
-only knows the older ones, so its radio page may not work there. The vendor's radio app still opens from the app list. Do not
-install firmware from another unit to change this, it can make yours unusable.
+**Newer firmware:** The radio page sends numbered commands to the vendor's radio app, and newer versions of that app
+[number them differently](https://github.com/edman01/radio-plus-open/blob/main/docs/COMPATIBILITY.md). OpenDroidDash therefore checks the version first:
+
+| Version of `com.hcn.autoradio` | Tapping Radio opens |
+|---|---|
+| up to `V.1.0.2511061418` (November 2025) | our radio page |
+| anything newer, such as `V.1.0.2512171412` or `V.1.0.202606171039-mt8163-beta`, or an unknown format | the vendor's radio app |
+
+The phone page does not depend on this. Settings > System > Diagnostics shows the version. Do not install firmware from another unit
+to get our radio page, it can make yours unusable.
 
 ## Other units
 
