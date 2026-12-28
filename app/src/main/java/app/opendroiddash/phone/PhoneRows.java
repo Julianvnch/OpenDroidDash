@@ -12,11 +12,10 @@ import java.util.List;
 
 import app.opendroiddash.R;
 import app.opendroiddash.library.Letters;
+import app.opendroiddash.ui.Palette;
 
 /** Zeilen der Telefonseite: Kontakte, Anrufe und Geräte sehen gleich aus. */
 abstract class PhoneRows<T> extends BaseAdapter {
-    private static final int WHITE = 0xFFFFFFFF;
-    private static final int GRAY = 0xFFA6A9AE;
 
     final PhoneActivity page;
     final List<T> items;
@@ -62,10 +61,10 @@ abstract class PhoneRows<T> extends BaseAdapter {
         }
         TextView name = row.findViewById(R.id.phone_name);
         name.setText(title);
-        name.setTextColor(WHITE);
+        name.setTextColor(Palette.text());
         TextView second = row.findViewById(R.id.phone_details);
         second.setText(details);
-        second.setTextColor(GRAY);
+        second.setTextColor(Palette.secondary());
         second.setVisibility(details.isEmpty() ? View.GONE : View.VISIBLE);
         ((TextView) row.findViewById(R.id.phone_time)).setText(time);
         row.findViewById(R.id.phone_remove).setVisibility(View.GONE);

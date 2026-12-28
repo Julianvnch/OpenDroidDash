@@ -13,6 +13,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.util.Words;
 
 /** Tempo über die Zeit. */
@@ -30,10 +31,10 @@ public final class SpeedChart extends View {
 
     public SpeedChart(Context context, AttributeSet attrs) {
         super(context, attrs);
-        text.setColor(0xFFA6A9AE);
+        text.setColor(Palette.secondary());
         text.setTextSize(20 * density);
         text.setTypeface(Fonts.regular(context));
-        grid.setColor(0x26FFFFFF);
+        grid.setColor(Palette.text(0x26));
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeWidth(2.5f * density);
         line.setStrokeJoin(Paint.Join.ROUND);

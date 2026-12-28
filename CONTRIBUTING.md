@@ -6,6 +6,7 @@ wrote them. Please try them out before you open a pull request.
 - **A bug or a head unit that behaves differently:** open an issue and attach the diagnostic report (Settings > System >
   Diagnostics > Save report). It contains no serial number and no accounts, but it lists your installed apps. Have a look
   before you post it.
+- **A look of your own:** see [designs](designs/README.md#add-yours).
 - **A change:** keep it small, run the build, tests and lint, add a screenshot if it is visible.
 
 ```bash

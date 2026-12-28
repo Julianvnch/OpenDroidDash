@@ -42,9 +42,9 @@ public final class TileDrawable extends Drawable {
         activeBorder.setStyle(Paint.Style.STROKE);
         activeBorder.setStrokeWidth(2 * density);
         activeBorder.setColor(accent);
-        pressedFill.setColor(0x24FFFFFF);
-        neutralFill.setColor(0x1FFFFFFF);
-        solidFill.setColor(0xFF14171B);
+        pressedFill.setColor(Palette.text(0x24));
+        neutralFill.setColor(Palette.text(0x1F));
+        solidFill.setColor(Palette.tileLifted());
     }
 
     public static void setActive(View tile, boolean active) {
@@ -74,8 +74,8 @@ public final class TileDrawable extends Drawable {
 
     @Override
     protected void onBoundsChange(Rect b) {
-        fill.setShader(vertical(b, 0xF21C1F25, 0xF20E1013));
-        border.setShader(vertical(b, 0x3DFFFFFF, 0x12FFFFFF));
+        fill.setShader(vertical(b, Palette.tileTop(), Palette.tileBottom()));
+        border.setShader(vertical(b, Palette.text(0x3D), Palette.text(0x12)));
         light.setShader(vertical(b, 0x1A000000 | accent, 0x59000000 | accent));
     }
 

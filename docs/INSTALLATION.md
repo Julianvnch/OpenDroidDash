@@ -1,7 +1,8 @@
 # Installation on the head unit
 
-You need the file `app-release.apk`, built as described in the [README](../README.md#build). An older version is updated and
-keeps its data, as long as it was built on the same computer.
+You need an APK: [download the latest one](https://github.com/Julianvnch/OpenDroidDash/releases/latest) or [build your own](../README.md#your-own-version).
+An older version is updated and keeps its data, as long as both come from the same place, so both downloaded or both built on
+the same computer. Otherwise make a [backup](MANUAL.md#backup), uninstall the old one and install the new one.
 
 Leave entries such as "Local update", "MCU update" or "CAN bus update" on the head unit alone. They replace firmware, not
 apps.
@@ -38,10 +39,13 @@ apps.
    right one. Settings > Fields changes it later.
 3. Tap **Allow GPS** and allow the location while using the app. The first fix can take a few minutes outdoors. From then on
    OpenDroidDash records trips, shown by a small icon in the status bar.
-4. For track titles of other apps: Settings > System > Track titles, then switch on "OpenDroidDash track titles". Android warns
+4. For streets and limits of your own region: put the [map](../README.md#the-map-of-your-region) on a USB stick, then Settings >
+   Map > Map from USB stick. The app restarts by itself. From Android 11 on, the file has to be in the folder
+   `Android/data/app.opendroiddash/files` of the stick.
+5. For track titles of other apps: Settings > System > Track titles, then switch on "OpenDroidDash track titles". Android warns
    that the app can read notifications. OpenDroidDash only uses titles and media buttons. From Android 13 on, first open the app
    info of OpenDroidDash and choose "Allow restricted settings" at the top right.
-5. When everything works: Settings > System > Switch launcher > "Set up OpenDroidDash as home screen", choose OpenDroidDash and
+6. When everything works: Settings > System > Switch launcher > "Set up OpenDroidDash as home screen", choose OpenDroidDash and
    "Always". Leave the ignition on for another 20 seconds, Android saves this choice with a delay.
 
 ## Back to the original launcher

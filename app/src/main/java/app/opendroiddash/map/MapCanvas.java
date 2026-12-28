@@ -5,6 +5,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 
 import app.opendroiddash.street.StreetMap;
+import app.opendroiddash.ui.Palette;
 
 /** Zeichnet Straßen in ein Bild mit Norden oben. */
 public final class MapCanvas {
@@ -91,8 +92,8 @@ public final class MapCanvas {
         Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
         text.setTextAlign(Paint.Align.RIGHT);
         text.setTextSize(13 * density);
-        text.setColor(0x99FFFFFF);
-        text.setShadowLayer(3 * density, 0, 0, 0xFF000000);
+        text.setColor(Palette.text(0x99));
+        text.setShadowLayer(3 * density, 0, 0, Palette.ground());
         canvas.drawText("© OpenStreetMap", right - 12 * density, bottom - 10 * density, text);
     }
 }

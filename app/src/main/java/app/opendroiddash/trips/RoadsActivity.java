@@ -28,6 +28,7 @@ import app.opendroiddash.street.StreetMap;
 import app.opendroiddash.street.Streets;
 import app.opendroiddash.ui.BaseActivity;
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.util.Background;
 import app.opendroiddash.util.Words;
 
@@ -35,10 +36,8 @@ import app.opendroiddash.util.Words;
 public final class RoadsActivity extends BaseActivity {
     private static final double NEAR_METERS = 5000;
 
-    private static final int[] FAR_ROADS = {0xFF22262E, 0xFF3A414D, 0xFF4A5362, 0xFF5D687B};
     private static final float[] FAR_WIDTHS = {0.7f, 1.2f, 1.6f, 2.2f};
     private static final float[] FAR_DRIVEN = {1.8f, 2.2f, 2.6f, 3f};
-    private static final int[] NEAR_ROADS = {0xFF2A303A, 0xFF3F4755, 0xFF525C6D, 0xFF667286};
     private static final float[] NEAR_WIDTHS = {1.6f, 2.6f, 3.4f, 4.6f};
     private static final float[] NEAR_DRIVEN = {2.8f, 3.4f, 4.2f, 5.2f};
 
@@ -217,7 +216,7 @@ public final class RoadsActivity extends BaseActivity {
     private static Bitmap drawStreets(StreetMap map, double[] area, boolean near, int width, int height,
             float density) {
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        canvas(bitmap, area).drawStreets(map, StreetMap.MINOR, null, near ? NEAR_ROADS : FAR_ROADS,
+        canvas(bitmap, area).drawStreets(map, StreetMap.MINOR, null, Palette.driven(near),
                 scaled(near ? NEAR_WIDTHS : FAR_WIDTHS, density));
         return bitmap;
     }
@@ -248,7 +247,7 @@ public final class RoadsActivity extends BaseActivity {
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         for (float[] edge : new float[][]{{0, 0, fade, 0}, {width, 0, width - fade, 0}, {0, 0, 0, fade},
                 {0, height, 0, height - fade}}) {
-            paint.setShader(new LinearGradient(edge[0], edge[1], edge[2], edge[3], 0, 0xFF000000,
+            paint.setShader(new LinearGradient(edge[0], edge[1], edge[2], edge[3], Palette.ground(0), Palette.ground(),
                     Shader.TileMode.CLAMP));
             canvas.drawRect(0, 0, width, height, paint);
         }

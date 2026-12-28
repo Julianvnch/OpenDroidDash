@@ -41,7 +41,7 @@ public final class Backups {
     }
 
     /** Eigene Ordner auf allen eingesteckten Sticks. */
-    static List<File> sticks(Context context) {
+    public static List<File> sticks(Context context) {
         List<File> sticks = new ArrayList<>();
         File[] folders = context.getExternalFilesDirs(null);
         for (int i = 1; i < folders.length; i++) { // Der erste ist der Speicher des Radios.
@@ -50,6 +50,19 @@ public final class Backups {
             }
         }
         return sticks;
+    }
+
+    /** Wie {@link #sticks}, dazu jeweils die oberste Ebene, falls jemand eine Datei dorthin kopiert hat. */
+    public static List<File> folders(Context context) {
+        List<File> folders = new ArrayList<>();
+        for (File stick : sticks(context)) {
+            folders.add(stick);
+            int end = stick.getPath().indexOf("/Android/data/");
+            if (end > 0) {
+                folders.add(new File(stick.getPath().substring(0, end)));
+            }
+        }
+        return folders;
     }
 
     static Archive.Info now(Context context) {
@@ -113,16 +126,11 @@ public final class Backups {
         return files;
     }
 
-    /** Auch oben auf dem Stick, falls jemand die Datei dorthin kopiert hat. Die neueste zuerst. */
+    /** Alle Sicherungen auf den Sticks, die neueste zuerst. */
     static List<Found> find(Context context) {
         List<Found> found = new ArrayList<>();
-        for (File stick : sticks(context)) {
-            List<File> files = files(stick);
-            int end = stick.getPath().indexOf("/Android/data/");
-            if (end > 0) {
-                files.addAll(files(new File(stick.getPath().substring(0, end))));
-            }
-            for (File file : files) {
+        for (File folder : folders(context)) {
+            for (File file : files(folder)) {
                 try {
                     found.add(new Found(file, Archive.readInfo(file)));
                 } catch (IOException | RuntimeException e) {

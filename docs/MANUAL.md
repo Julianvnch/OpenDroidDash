@@ -4,7 +4,8 @@
 
 - Swipe the car to the left for the map, to the right to go back. OpenDroidDash remembers your choice.
 - Tap the map for **My roads**: driven roads light up, below is the month in review.
-- Settings > Map: area from 1 to 6 km, heading or north up, zoom out at speed, brighter roads.
+- Settings > Map: area from 1 to 6 km, heading or north up, zoom out at speed, brighter roads. **Map from USB stick** loads
+  the map of your region, a file called `opendroiddash-map….bin` or `strassen.bin`. With several, the newest one counts.
 - The line below the street opens your **trips**. The last 200 are kept.
 
 ## Radio

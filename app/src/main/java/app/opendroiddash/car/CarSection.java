@@ -12,6 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import app.opendroiddash.R;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.ui.TileDrawable;
 
 /** Reiter „Mein Auto“ der Einstellungen: Vorschau, Form, Lackfarben, Kennzeichen und Begrüßung. */
@@ -52,7 +53,7 @@ public final class CarSection {
             GradientDrawable dot = new GradientDrawable();
             dot.setShape(GradientDrawable.OVAL);
             dot.setColor(color.color);
-            dot.setStroke(gap / 10, 0x59FFFFFF);
+            dot.setStroke(gap / 10, Palette.text(0x59));
             swatch.findViewById(R.id.swatch_color).setBackground(dot);
             swatch.setOnClickListener(v -> {
                 MyCar.save(section.getContext(), color);

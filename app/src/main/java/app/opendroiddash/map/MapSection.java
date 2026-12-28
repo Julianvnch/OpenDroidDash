@@ -1,23 +1,36 @@
 package app.opendroiddash.map;
 
+import android.Manifest;
+import android.app.Activity;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.view.View;
 import android.widget.TextView;
 
 import java.text.NumberFormat;
 
 import app.opendroiddash.R;
+import app.opendroiddash.backup.RestartActivity;
+import app.opendroiddash.street.MapImport;
+import app.opendroiddash.street.Streets;
 import app.opendroiddash.ui.SwitchView;
 import app.opendroiddash.ui.TileDrawable;
+import app.opendroiddash.util.Background;
 import app.opendroiddash.util.Words;
 
 /** Reiter „Karte“ der Einstellungen. Jede Änderung ist sofort in der Vorschau zu sehen. */
 public final class MapSection {
+    private static final int REQUEST_STORAGE = 7;
+
+    private final Activity activity;
     private final View section;
     private final LiveMapView preview;
     private final MapSettings settings;
     private final int accent;
 
-    public MapSection(View section, int accent) {
+    public MapSection(Activity activity, View section, int accent) {
+        this.activity = activity;
         this.section = section;
         this.accent = accent;
         settings = new MapSettings(section.getContext());
@@ -33,7 +46,50 @@ public final class MapSection {
         on(R.id.map_north, () -> settings.north = true);
         on(R.id.map_tempo, () -> settings.tempo = !settings.tempo);
         on(R.id.map_bright, () -> settings.bright = !settings.bright);
+        section.findViewById(R.id.map_load).setOnClickListener(v -> load());
+        showState(Streets.shortSource(activity));
         showValues();
+    }
+
+    /** Übernimmt die Karte vom USB-Stick und startet neu, weil auch die Fahrtaufzeichnung sie benutzt. */
+    private void load() {
+        // Ohne Freigabe ist nur der eigene Ordner auf dem Stick zu lesen, nicht seine oberste Ebene.
+        if (Build.VERSION.SDK_INT >= 23 && activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            activity.requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, REQUEST_STORAGE);
+            return;
+        }
+        copy();
+    }
+
+    /** Auch nach einer Ablehnung: Der eigene Ordner geht immer. */
+    public void onPermission(int request) {
+        if (request == REQUEST_STORAGE) {
+            copy();
+        }
+    }
+
+    private void copy() {
+        View button = section.findViewById(R.id.map_load);
+        button.setEnabled(false);
+        showState(activity.getString(R.string.map_load_running));
+        Context app = activity.getApplicationContext();
+        Background.run(() -> MapImport.prepare(app), result -> {
+            if (activity.isDestroyed()) {
+                return;
+            }
+            if (result == MapImport.Result.READY) {
+                RestartActivity.restart(activity);
+                return;
+            }
+            button.setEnabled(true);
+            showState(activity.getString(result == MapImport.Result.NO_STICK ? R.string.map_load_no_stick
+                    : result == MapImport.Result.NO_MAP ? R.string.map_load_none : R.string.map_load_broken));
+        });
+    }
+
+    private void showState(String state) {
+        ((TextView) section.findViewById(R.id.map_load_state)).setText(state);
     }
 
     /** Die Vorschau belegt nur Speicher, solange sie zu sehen ist. */

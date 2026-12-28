@@ -8,13 +8,13 @@ import android.os.Process;
 import app.opendroiddash.MainActivity;
 
 /**
- * Startet OpenDroidDash neu, damit zurückgeholte Daten überall gelten. Läuft in einem eigenen Prozess, der den alten
+ * Startet OpenDroidDash neu, damit zurückgeholte Daten oder eine neue Karte überall gelten. Läuft in einem eigenen Prozess, der den alten
  * beendet und danach selbst verschwindet.
  */
 public final class RestartActivity extends Activity {
     private static final String EXTRA_PROCESS = "process";
 
-    static void restart(Activity from) {
+    public static void restart(Activity from) {
         from.startActivity(new Intent(from, RestartActivity.class).putExtra(EXTRA_PROCESS, Process.myPid())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
     }

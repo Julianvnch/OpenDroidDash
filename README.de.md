@@ -2,9 +2,13 @@
 
 **Das Android-Tablet im Auto, komplett mit KI neu gebaut. Und du kannst es wieder umbauen, indem du einfach sagst, was du willst.**
 
+### [⬇ App herunterladen](https://github.com/Julianvnch/OpenDroidDash/releases/latest)
+
 [English](README.md) · [Umbauen](REMAKE.md) · [Eigene Werte](PERSONALIZE.md) · [Installieren](docs/INSTALLATION.md) · [Anleitung](docs/MANUAL.md)
 
-![Ein Auto-Tablet mit Tempo, Tempolimit, Straße, silbernem Tesla Model 3 und dem Radiosender WDR 2](docs/images/home.webp)
+![Die Startseite vor und nach dem Satz „Alles in warmem Weiß und Messing, wie ein Armaturenbrett aus den Sechzigern.“](docs/images/before-after.de.webp)
+
+Ein Wunsch, zwei Entwürfe zur Auswahl, und die App sieht anders aus. Dieses Aussehen kannst du ausprobieren: [Designs](designs/README.md).
 
 ## Was ist das?
 
@@ -17,6 +21,8 @@ Die Technik ist meistens in Ordnung. Die mitgelieferte Oberfläche oft nicht.
 OpenDroidDash ersetzt diese Oberfläche: Startseite, Radio, Musik, Telefon, Karte, Fahrten. Entstanden ist es, indem jemand einer
 KI, [Claude](https://claude.com/claude-code), beschrieben hat, was der Bildschirm können soll. Hier liegt alles offen, damit du
 dasselbe tun kannst: so übernehmen, eine Kleinigkeit ändern oder alles neu gestalten lassen.
+
+![Ein Auto-Tablet mit Tempo, Tempolimit, Straße, silbernem Tesla Model 3 und dem Radiosender WDR 2](docs/images/home.webp)
 
 ![Drei Schritte: sagen, was du willst, KI baut die App um, installieren und losfahren](docs/images/how.de.webp)
 
@@ -103,6 +109,8 @@ Claude zeigt dir erst Entwürfe und baut dann den, den du aussuchst. Für eine a
 [REMAKE.md](REMAKE.md) oder [PERSONALIZE.md](PERSONALIZE.md). Dort stehen auch weitere Ideen. Die Prompts sind englisch, die KI
 spricht trotzdem deutsch mit dir.
 
+Du hast ein eigenes Aussehen gebaut? [Zeig es hier](designs/README.md#add-yours).
+
 ## Was es jetzt schon kann
 
 | | |
@@ -135,11 +143,10 @@ scripts/drive.py
 
 ## Ins Auto bringen
 
-```bash
-source scripts/env.sh && ./gradlew :app:assembleRelease
-```
+1. [Lade die APK herunter](https://github.com/Julianvnch/OpenDroidDash/releases/latest) oder baue deine eigene Version, siehe unten.
+2. Kopiere sie auf einen USB-Stick und öffne sie auf dem Auto-Tablet.
+3. Die App startet mit der Karte einer erfundenen Insel. Für deine Gegend [lädst du eine Karte](#die-karte-deiner-gegend).
 
-Kopiere `app/build/outputs/apk/release/app-release.apk` auf einen USB-Stick und öffne die Datei auf dem Auto-Tablet.
 [INSTALLATION.md](docs/INSTALLATION.md) erklärt jeden Schritt und den Weg zurück.
 
 - **Du riskierst wenig.** Es ist zuerst eine normale App. Das Original bleibt installiert, und du entscheidest, wann du umstellst.
@@ -147,14 +154,35 @@ Kopiere `app/build/outputs/apk/release/app-release.apk` auf einen USB-Stick und 
 - **Es lässt das Auto in Ruhe.** Kein Root, keine Firmware, kein Zugriff auf den CAN-Bus.
 - **Deine Daten bleiben bei dir.** Die App darf gar nicht ins Internet. Kein Konto, keine Werbung.
 
-Hebe die Datei `~/.android/debug.keystore` auf deinem Rechner auf. Damit ist die App signiert, und Android nimmt Updates nur mit
-demselben Schlüssel an.
+### Die Karte deiner Gegend
+
+Ein Rechner mit Java 17 baut sie aus OpenStreetMap. Es geht jedes Gebiet von [download.geofabrik.de](https://download.geofabrik.de):
+
+```bash
+scripts/map.sh europe/germany/bremen
+```
+
+Kopiere die Datei `personal/assets/strassen.bin` auf einen USB-Stick, stecke ihn ins Auto-Tablet und tippe auf
+**Einstellungen > Karte > Karte vom USB-Stick**. Die App musst du dafür nicht neu bauen. Außerhalb Deutschlands können Stadtteile
+fehlen, und Limits in mph bleiben leer.
+
+### Deine eigene Version
+
+```bash
+source scripts/env.sh && ./gradlew :app:assembleRelease
+```
+
+Heraus kommt `app/build/outputs/apk/release/app-release.apk`. Dein Rechner signiert sie mit seinem eigenen Schlüssel, und Android
+nimmt Updates nur mit demselben Schlüssel an. Hebe deshalb die Datei `~/.android/debug.keystore` auf. Ist die heruntergeladene App
+schon installiert, sichere auf einen USB-Stick, deinstalliere sie und installiere dann deine.
 
 ## Wie weit es ist
 
 Es ist aus einer privaten Version entstanden, die in einem Auto läuft, auf einem Gerät mit Android 9 und 1280 × 720 Pixeln.
 Diese öffentliche Version ist bisher im Emulator getestet. Berichte aus anderen Autos helfen sehr. Es fehlen noch Meilen und Gallonen, eine Anordnung für Rechtslenker und
 Hochformat.
+
+Wenn dir die Idee gefällt, hilft ein Stern anderen, sie zu finden.
 
 Tempo und Limit sind eine Hilfe. Es gelten die Schilder und dein Tacho.
 

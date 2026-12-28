@@ -118,7 +118,8 @@ scripts/map.sh europe/germany/bremen
 ```
 
 The argument is any area from [download.geofabrik.de](https://download.geofabrik.de). The script downloads it, checks it and
-writes `personal/assets/strassen.bin`. The converter was written with Germany in mind. Elsewhere, streets and signposted
+writes `personal/assets/strassen.bin`. The next build contains it. Or copy the file to a USB stick and load it in the app under
+Settings > Map, then it takes precedence over the map in the build. The converter was written with Germany in mind. Elsewhere, streets and signposted
 limits in km/h work; districts may be missing, and limits in mph stay empty.
 
 ### A photo of your car

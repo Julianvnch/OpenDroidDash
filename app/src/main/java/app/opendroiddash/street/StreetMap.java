@@ -104,6 +104,45 @@ public final class StreetMap {
         cells = names + data.getInt(cellIndex - 4);
     }
 
+    /**
+     * Liest eine fremde Datei einmal ganz. Ein Fehler darin würde die App sonst erst während der Fahrt beenden.
+     *
+     * @throws RuntimeException wenn etwas fehlt oder nicht zusammenpasst
+     */
+    void verify() {
+        int texts = data.getInt(32);
+        int count = rows * columns;
+        check(rows > 0 && columns > 0 && cellLat > 0 && cellLon > 0 && (long) rows * columns < data.limit());
+        check(cells + data.getInt(cellIndex + count * 4) == data.limit());
+        for (int i = 0; i < texts; i++) {
+            check(data.getInt(HEADER + i * 4) <= data.getInt(HEADER + i * 4 + 4));
+        }
+        for (int cell = 0; cell < count; cell++) {
+            int at = cells + data.getInt(cellIndex + cell * 4);
+            int end = cells + data.getInt(cellIndex + cell * 4 + 4);
+            check(at >= cells && at <= end && end <= data.limit());
+            while (at < end) {
+                int points = data.get(at + 9) & 0xFF;
+                check(points > 1 && street(at) < texts && (data.getShort(at + 2) & 0xFFFF) < texts
+                        && (data.getShort(at + 4) & 0xFFFF) < texts
+                        && (data.get(at + 6) & 0xFF) < data.getInt(36) && (data.get(at + 7) & 0xFF) < data.getInt(36));
+                at += LINE_HEADER;
+                for (int i = 1; i < points; i++) {
+                    int home = homeCell(cell, at + i * 4);
+                    check(home >= 0 && home < count);
+                }
+                at += points * 4;
+            }
+            check(at == end);
+        }
+    }
+
+    private static void check(boolean valid) {
+        if (!valid) {
+            throw new IllegalArgumentException("Straßenkarte beschädigt");
+        }
+    }
+
     /** Datenstand als JJJJMMTT. */
     int date() {
         return data.getInt(4);

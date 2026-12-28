@@ -16,6 +16,7 @@ import android.widget.TextView;
 import app.opendroiddash.R;
 import app.opendroiddash.speed.SpeedLogic;
 import app.opendroiddash.ui.BaseActivity;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.ui.TileDrawable;
 import app.opendroiddash.util.Words;
 
@@ -247,7 +248,7 @@ public final class StopwatchActivity extends BaseActivity implements LocationLis
                 TextView value = row.findViewById(R.id.value);
                 text(row.findViewById(R.id.value_name), getString(R.string.lap_number, index + 1));
                 text(value, DialView.text(watch.laps.get(index)));
-                value.setTextColor(index == best && watch.laps.size() > 1 ? look().accent : 0xFFFFFFFF);
+                value.setTextColor(index == best && watch.laps.size() > 1 ? look().accent : Palette.text());
             }
         }
     }

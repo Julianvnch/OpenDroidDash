@@ -11,4 +11,47 @@
     <color name="connected">#4CD07D</color>
     <!-- Verpasste Anrufe, heller als das Rot der Flächen, damit der Text lesbar bleibt. -->
     <color name="missed">#FF5C73</color>
+    <!-- Schaltflächen: Verlauf von oben nach unten und Kachel, die gerade gezogen wird, siehe TileDrawable. -->
+    <color name="tile_top">#F21C1F25</color>
+    <color name="tile_bottom">#F20E1013</color>
+    <color name="tile_lifted">#14171B</color>
+    <!-- Runde Flächen mit Anfangsbuchstaben und leere Albumbilder -->
+    <color name="badge_top">#343942</color>
+    <color name="badge_bottom">#1A1D22</color>
+    <color name="cover_top">#2A2E37</color>
+    <color name="cover_bottom">#14161B</color>
+    <!-- Trennlinien in Listen und Schleier hinter Rückfragen -->
+    <color name="divider">#1FFFFFFF</color>
+    <color name="veil">#CC000000</color>
+    <!-- Karten: je vier Farben von der Nebenstraße bis zur Autobahn, siehe Palette. -->
+    <array name="roads">
+        <item>#313844</item>
+        <item>#454E5D</item>
+        <item>#596476</item>
+        <item>#6E7B90</item>
+    </array>
+    <array name="roads_bright">
+        <item>#556073</item>
+        <item>#717E94</item>
+        <item>#8E9CB3</item>
+        <item>#A9B7CE</item>
+    </array>
+    <array name="roads_far">
+        <item>#22262E</item>
+        <item>#3A414D</item>
+        <item>#4A5362</item>
+        <item>#5D687B</item>
+    </array>
+    <array name="roads_near">
+        <item>#2A303A</item>
+        <item>#3F4755</item>
+        <item>#525C6D</item>
+        <item>#667286</item>
+    </array>
+    <array name="roads_trip">
+        <item>#262B34</item>
+        <item>#353B46</item>
+        <item>#464D5A</item>
+        <item>#566072</item>
+    </array>
 </resources>

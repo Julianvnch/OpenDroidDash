@@ -13,6 +13,7 @@ import java.util.Locale;
 
 import app.opendroiddash.R;
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 
 /** Fortschritt mit Zeiten. Lässt die App das Spulen zu, springt Tippen oder Ziehen an eine andere Stelle. */
 public final class ProgressView extends View {
@@ -35,7 +36,7 @@ public final class ProgressView extends View {
         super(context, attrs);
         text.setTypeface(Fonts.regular(context));
         text.setTextSize(24 * density);
-        text.setColor(0xCCFFFFFF);
+        text.setColor(Palette.text(0xCC));
         bar.setStrokeCap(Paint.Cap.ROUND);
     }
 
@@ -93,12 +94,12 @@ public final class ProgressView extends View {
         float right = getWidth() - left;
         float x = left + (right - left) * part;
         bar.setStrokeWidth((dragging ? 9 : 6) * density);
-        bar.setColor(0x40FFFFFF);
+        bar.setColor(Palette.text(0x40));
         canvas.drawLine(left, y, right, y, bar);
         bar.setColor(accent);
         canvas.drawLine(left, y, x, y, bar);
         if (track.canSeek()) {
-            bar.setColor(0xFFFFFFFF);
+            bar.setColor(Palette.text());
             canvas.drawCircle(x, y, knob, bar);
         }
         float baseline = y + 40 * density;

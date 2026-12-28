@@ -15,6 +15,7 @@ import android.view.View;
 import java.util.Arrays;
 
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.util.Words;
 
 /** Klangkurve mit fünf Reglern. Ziehen irgendwo in einer Spalte bewegt ihren Regler. */
@@ -136,7 +137,7 @@ public final class CurveView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         for (int gain = -Curve.MAX_DB; gain <= Curve.MAX_DB; gain += 6) {
-            grid.setColor(gain == 0 ? 0x40FFFFFF : 0x14FFFFFF);
+            grid.setColor(Palette.text(gain == 0 ? 0x40 : 0x14));
             canvas.drawLine(0, y(gain), getWidth(), y(gain), grid);
         }
         path.rewind();
@@ -164,7 +165,7 @@ public final class CurveView extends View {
                 canvas.drawPath(path, glow);
             }
         }
-        line.setColor(active ? accent : 0x66FFFFFF);
+        line.setColor(active ? accent : Palette.text(0x66));
         canvas.drawPath(path, line);
         for (int i = 0; i < Curve.COUNT; i++) {
             drawKnob(canvas, i);
@@ -175,15 +176,15 @@ public final class CurveView extends View {
         float x = x(index);
         float y = y(shown[index]);
         float radius = (index == held ? 18 : 14) * density;
-        knob.setColor(active ? 0xFFFFFFFF : 0xFF8A8D92);
+        knob.setColor(active ? Palette.text() : 0xFF8A8D92);
         canvas.drawCircle(x, y, radius, knob);
-        knob.setColor(!active ? 0xFF3A3D42 : accent == 0xFFFFFFFF ? 0xFF0B0C0E : accent);
+        knob.setColor(!active ? 0xFF3A3D42 : accent == Palette.text() ? Palette.surface() : accent);
         canvas.drawCircle(x, y, radius * 0.42f, knob);
         text.setTypeface(Fonts.medium(getContext()));
-        text.setColor(active ? 0xFFFFFFFF : 0xFFA6A9AE);
+        text.setColor(active ? Palette.text() : Palette.secondary());
         canvas.drawText(gain(shown[index]), x, y - radius - 9 * density, text);
         text.setTypeface(Fonts.regular(getContext()));
-        text.setColor(0xFFA6A9AE);
+        text.setColor(Palette.secondary());
         canvas.drawText(frequency(index), x, getHeight() - 10 * density, text);
     }
 

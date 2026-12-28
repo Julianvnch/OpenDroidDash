@@ -44,7 +44,7 @@ My wish:
 
 | You want | You say |
 |---|---|
-| A new look | "Everything in warm white and brass, like a 1960s dashboard." |
+| A new look | "Everything in warm white and brass, like a 1960s dashboard." ([result](designs/README.md)) |
 | Another home screen | "Only the speed, as large as possible. Everything else one swipe away." |
 | A page of your own | "A page for road trips: next fuel stop, kilometres today, time until dinner." |
 | A new radio view | "A radio view that looks like a tape deck." |

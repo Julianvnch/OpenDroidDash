@@ -9,14 +9,13 @@ import android.view.View;
 import app.opendroiddash.R;
 import app.opendroiddash.street.StreetInfo;
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 
 /** Geschwindigkeit als große Zahl, daneben das Tempolimit. Zeichnet nur bei geändertem Wert neu. */
 public final class SpeedView extends View {
     private static final float SIGN_RADIUS = 42;
     private static final float COMPACT_RADIUS = 31;
     private static final int RED = 0xFFFF2D46;
-    private static final int WHITE = 0xFFFFFFFF;
-    private static final int GRAY = 0xFFA6A9AE;
 
     private final Paint number = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint caption = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -82,9 +81,9 @@ public final class SpeedView extends View {
             drawCompact(canvas, getWidth() / density);
             return;
         }
-        number.setColor(!live ? GRAY : SpeedLogic.isTooFast(kmh, limit) ? RED : WHITE);
+        number.setColor(!live ? Palette.secondary() : SpeedLogic.isTooFast(kmh, limit) ? RED : Palette.text());
         canvas.drawText(text(), 0, 131, number);
-        caption.setColor(live ? GRAY : WHITE);
+        caption.setColor(live ? Palette.secondary() : Palette.text());
         caption.setTextSize(live ? 26 : 30);
         canvas.drawText(message, 4, 173, caption);
         // Fester Platz bei ein- und zweistelligem Tempo, damit das Schild nicht wandert; 0 ist die breiteste Ziffer.
@@ -98,9 +97,9 @@ public final class SpeedView extends View {
         }
         // Der Platz des Schilds bleibt frei, wenn das Limit unbekannt ist, damit die Zahl nicht springt.
         float unit = right - 2 * COMPACT_RADIUS - 16 - caption.measureText(message);
-        number.setColor(SpeedLogic.isTooFast(kmh, limit) ? RED : WHITE);
+        number.setColor(SpeedLogic.isTooFast(kmh, limit) ? RED : Palette.text());
         canvas.drawText(text(), unit - 8, 57, number);
-        caption.setColor(GRAY);
+        caption.setColor(Palette.secondary());
         canvas.drawText(message, unit, 57, caption);
         sign.draw(canvas, limit, right - COMPACT_RADIUS, 38, COMPACT_RADIUS);
     }

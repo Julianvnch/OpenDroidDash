@@ -15,6 +15,7 @@ import android.widget.ImageView;
 import app.opendroiddash.Personal;
 import app.opendroiddash.R;
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 
 /**
  * Begrüßung auf der Startseite: Im Dunkeln gehen die Scheinwerfer an, dann kommt das Auto dazu, dann die Bedienung.
@@ -51,7 +52,7 @@ public final class GreetingView extends View {
 
     public GreetingView(Context context, AttributeSet attributes) {
         super(context, attributes);
-        text.setColor(0xFFFFFFFF);
+        text.setColor(Palette.text());
         text.setTypeface(Fonts.light(context));
         text.setTextSize(54);
     }

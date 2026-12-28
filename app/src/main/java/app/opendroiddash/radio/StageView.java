@@ -23,6 +23,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import app.opendroiddash.ui.Palette;
+
 /** Senderkarten wie auf einer Drehbühne: die laufende vorn, die Nachbarn schräg dahinter. Der Kreis hat kein Ende. */
 public final class StageView extends DialView {
     private static final float CARD_WIDTH = 356;
@@ -204,7 +206,7 @@ public final class StageView extends DialView {
         canvas.restore();
         Paint fade = new Paint();
         fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        fade.setShader(new LinearGradient(0, top, 0, all.getHeight(), 0x42000000, 0, Shader.TileMode.CLAMP));
+        fade.setShader(new LinearGradient(0, top, 0, all.getHeight(), Palette.ground(0x42), Palette.ground(0), Shader.TileMode.CLAMP));
         canvas.drawRect(0, top, all.getWidth(), all.getHeight(), fade);
         front.recycle();
         cards.put(station, all);

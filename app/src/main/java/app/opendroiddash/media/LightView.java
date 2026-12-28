@@ -10,6 +10,8 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.view.View;
 
+import app.opendroiddash.ui.Palette;
+
 /** Umgebungslicht aus dem Cover über den ganzen Bildschirm. Neue Farben blenden weich über. */
 final class LightView extends View {
     private static final long FADE_MS = 600;
@@ -48,7 +50,7 @@ final class LightView extends View {
     protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         box.set(0, 0, width, height);
         // Nach unten dunkler, damit das Licht von oben kommt wie im Rest der Oberfläche.
-        shade.setShader(new LinearGradient(0, 0, 0, height, new int[]{0x14000000, 0x5C000000, 0xD9000000},
+        shade.setShader(new LinearGradient(0, 0, 0, height, new int[]{Palette.ground(0x14), Palette.ground(0x5C), Palette.ground(0xD9)},
                 new float[]{0, 0.55f, 1}, Shader.TileMode.CLAMP));
     }
 

@@ -45,7 +45,7 @@ public final class DrivenRoads {
     }
 
     private void load() throws IOException {
-        File old = new File(file.getPath() + ".alt");
+        File old = old(file);
         if (file.length() >= HEADER && read(null) != map.date() && !file.renameTo(old)) {
             throw new IOException("Nicht umbenannt");
         }
@@ -64,6 +64,17 @@ public final class DrivenRoads {
             // Auch nach einer Unterbrechung: Schon übernommene Stücke zählen nicht doppelt.
             read(old, (bit, lat, lon, length, day) -> transfer(lat / 1e5, lon / 1e5, day));
             old.delete();
+        }
+    }
+
+    private static File old(File file) {
+        return new File(file.getPath() + ".alt");
+    }
+
+    /** Vor einer anderen Karte: Beim nächsten Laden wird jedes Stück dort neu gesucht. */
+    static void setAside(File file) {
+        if (file.exists() && !old(file).exists()) {
+            file.renameTo(old(file));
         }
     }
 

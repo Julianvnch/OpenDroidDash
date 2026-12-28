@@ -14,10 +14,10 @@ import java.util.List;
 import app.opendroiddash.R;
 import app.opendroiddash.media.ProgressView;
 import app.opendroiddash.media.Track;
+import app.opendroiddash.ui.Palette;
 
 /** Zeilen und Kacheln der Musikseite, samt Buchstaben zum schnellen Blättern. */
 abstract class Rows<T> extends BaseAdapter implements SectionIndexer {
-    private static final int WHITE = 0xFFFFFFFF;
 
     final LibraryActivity page;
     private final List<T> items;
@@ -65,7 +65,7 @@ abstract class Rows<T> extends BaseAdapter implements SectionIndexer {
     /** Hebt hervor, was gerade läuft. */
     void mark(View row, boolean current) {
         ((TextView) row.findViewById(R.id.song_title))
-                .setTextColor(current ? page.accent() : WHITE);
+                .setTextColor(current ? page.accent() : Palette.text());
     }
 
     @Override

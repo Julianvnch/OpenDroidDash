@@ -25,7 +25,7 @@
                 android:id="@+id/devices"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:divider="#1FFFFFFF"
+                android:divider="@color/divider"
                 android:dividerHeight="1dp"
                 android:fadingEdgeLength="28dp"
                 android:listSelector="@android:color/transparent"

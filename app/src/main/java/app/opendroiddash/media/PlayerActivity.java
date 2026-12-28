@@ -37,6 +37,7 @@ import app.opendroiddash.speed.SpeedMonitor;
 import app.opendroiddash.speed.SpeedView;
 import app.opendroiddash.street.StreetInfo;
 import app.opendroiddash.ui.BaseActivity;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.util.Background;
 import app.opendroiddash.util.Launch;
 
@@ -110,7 +111,7 @@ public final class PlayerActivity extends BaseActivity {
     private static Drawable circle() {
         GradientDrawable circle = new GradientDrawable();
         circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(0xFFFFFFFF);
+        circle.setColor(Palette.text());
         return circle;
     }
 
@@ -207,7 +208,7 @@ public final class PlayerActivity extends BaseActivity {
         text(R.id.track_album, now.album.equals(now.title) ? "" : now.album);
         ImageButton play = findViewById(R.id.play);
         play.setImageResource(now.playing ? R.drawable.ic_pause : R.drawable.ic_play);
-        play.setColorFilter(0xFF0B0C0E);
+        play.setColorFilter(Palette.surface());
         play.setContentDescription(getString(now.playing ? R.string.pause : R.string.play));
         enable(R.id.next, now.hasNext());
         enable(R.id.previous, now.hasPrevious());
@@ -280,7 +281,7 @@ public final class PlayerActivity extends BaseActivity {
     private Drawable icon(String app, int resource) {
         try {
             Drawable icon = getPackageManager().getResourcesForApplication(app).getDrawable(resource, null).mutate();
-            icon.setTint(0xFFFFFFFF);
+            icon.setTint(Palette.text());
             return icon;
         } catch (PackageManager.NameNotFoundException | RuntimeException e) { // Fremde App, fehlerhaftes Symbol.
             Log.w("OpenDroidDash", "Taste ohne Symbol", e);

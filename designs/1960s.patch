@@ -1,0 +1,377 @@
+diff --git a/app/src/main/java/app/opendroiddash/speed/SpeedView.java b/app/src/main/java/app/opendroiddash/speed/SpeedView.java
+index 8b4912f..94137ad 100644
+--- a/app/src/main/java/app/opendroiddash/speed/SpeedView.java
++++ b/app/src/main/java/app/opendroiddash/speed/SpeedView.java
+@@ -2,7 +2,9 @@ package app.opendroiddash.speed;
+ 
+ import android.content.Context;
+ import android.graphics.Canvas;
++import android.graphics.LinearGradient;
+ import android.graphics.Paint;
++import android.graphics.Shader;
+ import android.util.AttributeSet;
+ import android.view.View;
+ 
+@@ -13,10 +15,18 @@ import app.opendroiddash.ui.Palette;
+ 
+ /** Geschwindigkeit als große Zahl, daneben das Tempolimit. Zeichnet nur bei geändertem Wert neu. */
+ public final class SpeedView extends View {
+-    private static final float SIGN_RADIUS = 42;
++    private static final float SIGN_RADIUS = 40;
+     private static final float COMPACT_RADIUS = 31;
+-    private static final int RED = 0xFFFF2D46;
++    private static final int RED = 0xFFC8102E;
+ 
++    private static final float CENTER = 172;
++    private static final float FACE = 161;
++    private static final int TOP = 200;
++    private static final int NEEDLE = 0xFFA3231B;
++    private static final Shader BRASS = new LinearGradient(0, 0, 2 * CENTER, 2 * CENTER,
++            new int[]{0xFFF3E3B0, 0xFFB08D45, 0xFF8A6B2E, 0xFFE2CB8C}, new float[]{0, 0.45f, 0.7f, 1}, Shader.TileMode.CLAMP);
++
++    private final Paint dial = new Paint(Paint.ANTI_ALIAS_FLAG);
+     private final Paint number = new Paint(Paint.ANTI_ALIAS_FLAG);
+     private final Paint caption = new Paint(Paint.ANTI_ALIAS_FLAG);
+     private final LimitSign sign;
+@@ -81,14 +91,58 @@ public final class SpeedView extends View {
+             drawCompact(canvas, getWidth() / density);
+             return;
+         }
++        drawDial(canvas);
++        number.setTypeface(Fonts.medium(getContext()));
++        number.setTextSize(72);
++        number.setTextAlign(Paint.Align.CENTER);
+         number.setColor(!live ? Palette.secondary() : SpeedLogic.isTooFast(kmh, limit) ? RED : Palette.text());
+-        canvas.drawText(text(), 0, 131, number);
+-        caption.setColor(live ? Palette.secondary() : Palette.text());
+-        caption.setTextSize(live ? 26 : 30);
+-        canvas.drawText(message, 4, 173, caption);
+-        // Fester Platz bei ein- und zweistelligem Tempo, damit das Schild nicht wandert; 0 ist die breiteste Ziffer.
+-        float left = Math.max(number.measureText("00"), number.measureText(text()));
+-        sign.draw(canvas, limit, left + 28 + SIGN_RADIUS, 131 - 62, SIGN_RADIUS);
++        canvas.drawText(text(), CENTER, CENTER + 104, number);
++        caption.setColor(Palette.secondary());
++        caption.setTextSize(20);
++        caption.setTextAlign(Paint.Align.CENTER);
++        canvas.drawText(message, CENTER, CENTER + 132, caption);
++        sign.draw(canvas, limit, 398, 58, SIGN_RADIUS);
++    }
++
++    /** Rundes Instrument mit Messingring, wie im Armaturenbrett der Sechziger. */
++    private void drawDial(Canvas canvas) {
++        dial.setStyle(Paint.Style.FILL);
++        dial.setShader(BRASS);
++        canvas.drawCircle(CENTER, CENTER, CENTER, dial);
++        dial.setShader(null);
++        dial.setColor(Palette.surface());
++        canvas.drawCircle(CENTER, CENTER, FACE, dial);
++        dial.setColor(Palette.text());
++        dial.setTypeface(Fonts.medium(getContext()));
++        dial.setTextSize(20);
++        dial.setTextAlign(Paint.Align.CENTER);
++        for (int value = 0; value <= TOP; value += 10) {
++            double angle = Math.toRadians(angle(value));
++            float x = (float) Math.cos(angle);
++            float y = (float) Math.sin(angle);
++            boolean large = value % 20 == 0;
++            float inner = FACE - (large ? 26 : 17);
++            dial.setStrokeWidth(large ? 3.4f : 1.8f);
++            canvas.drawLine(CENTER + x * (FACE - 8), CENTER + y * (FACE - 8), CENTER + x * inner, CENTER + y * inner, dial);
++            if (large) {
++                canvas.drawText(String.valueOf(value), CENTER + x * (FACE - 45), CENTER + y * (FACE - 45) + 7, dial);
++            }
++        }
++        if (kmh >= 0) {
++            canvas.save();
++            canvas.rotate(angle(Math.min(kmh, TOP)), CENTER, CENTER);
++            dial.setColor(NEEDLE);
++            dial.setStrokeWidth(5);
++            canvas.drawLine(CENTER - 28, CENTER, CENTER + FACE - 22, CENTER, dial);
++            canvas.restore();
++        }
++        dial.setShader(BRASS);
++        canvas.drawCircle(CENTER, CENTER, 14, dial);
++        dial.setShader(null);
++    }
++
++    private static float angle(int value) {
++        return 135 + 270f * value / TOP;
+     }
+ 
+     private void drawCompact(Canvas canvas, float right) {
+diff --git a/app/src/main/java/app/opendroiddash/ui/Look.java b/app/src/main/java/app/opendroiddash/ui/Look.java
+index 38f6329..d16b5f8 100644
+--- a/app/src/main/java/app/opendroiddash/ui/Look.java
++++ b/app/src/main/java/app/opendroiddash/ui/Look.java
+@@ -13,9 +13,9 @@ import app.opendroiddash.R;
+ 
+ /** Akzentfarbe, Hintergrund und Schrift. Das Tag einer Fläche bestimmt ihren Hintergrund. */
+ public final class Look {
+-    public static final int[] ACCENTS = {0xFFFFFFFF, 0xFF7FB2FF, 0xFFF50537, 0xFF35C759, 0xFFC8F542};
++    public static final int[] ACCENTS = {0xFFFFFFFF, 0xFF7FB2FF, 0xFFF50537, 0xFF35C759, 0xFF9A7430};
+     /** Namen in personal.xml, in der Reihenfolge von {@link #ACCENTS}. */
+-    private enum Accent { WHITE, BLUE, RED, GREEN, VOLT }
++    private enum Accent { WHITE, BLUE, RED, GREEN, BRASS }
+ 
+     private static final String KEY_ACCENT = "accent";
+     private static final String KEY_BLACK = "black";
+@@ -32,7 +32,7 @@ public final class Look {
+     public static Look load(Context context) {
+         SharedPreferences prefs = prefs(context);
+         return new Look(known(prefs.getInt(KEY_ACCENT, 0),
+-                ACCENTS[Personal.choice(context, R.string.personal_accent, Accent.values(), Accent.VOLT).ordinal()]),
++                ACCENTS[Personal.choice(context, R.string.personal_accent, Accent.values(), Accent.BRASS).ordinal()]),
+                 prefs.getBoolean(KEY_BLACK, false));
+     }
+ 
+diff --git a/app/src/main/java/app/opendroiddash/ui/TileDrawable.java b/app/src/main/java/app/opendroiddash/ui/TileDrawable.java
+index 7c27c6c..4f452fb 100644
+--- a/app/src/main/java/app/opendroiddash/ui/TileDrawable.java
++++ b/app/src/main/java/app/opendroiddash/ui/TileDrawable.java
+@@ -38,7 +38,7 @@ public final class TileDrawable extends Drawable {
+         this.density = density;
+         this.accent = accent & 0xFFFFFF;
+         border.setStyle(Paint.Style.STROKE);
+-        border.setStrokeWidth(Math.max(1, density));
++        border.setStrokeWidth(Math.max(1, 1.6f * density));
+         activeBorder.setStyle(Paint.Style.STROKE);
+         activeBorder.setStrokeWidth(2 * density);
+         activeBorder.setColor(accent);
+@@ -75,7 +75,7 @@ public final class TileDrawable extends Drawable {
+     @Override
+     protected void onBoundsChange(Rect b) {
+         fill.setShader(vertical(b, Palette.tileTop(), Palette.tileBottom()));
+-        border.setShader(vertical(b, Palette.text(0x3D), Palette.text(0x12)));
++        border.setShader(vertical(b, 0xFFD9BF82, 0xFF9A7430));
+         light.setShader(vertical(b, 0x1A000000 | accent, 0x59000000 | accent));
+     }
+ 
+diff --git a/app/src/main/res/layout/activity_main.xml b/app/src/main/res/layout/activity_main.xml
+index 5c69aab..b7b2211 100644
+--- a/app/src/main/res/layout/activity_main.xml
++++ b/app/src/main/res/layout/activity_main.xml
+@@ -38,17 +38,18 @@
+ 
+         <TextClock
+             style="@style/Text.Secondary"
+-            android:layout_marginStart="42dp"
++            android:layout_gravity="end"
+             android:layout_marginTop="24dp"
++            android:layout_marginEnd="32dp"
+             android:format12Hour="@string/clock_date"
+             android:format24Hour="@string/clock_date" />
+ 
+         <app.opendroiddash.speed.SpeedView
+             android:id="@+id/speed"
+-            android:layout_width="400dp"
+-            android:layout_height="184dp"
+-            android:layout_marginStart="38dp"
+-            android:layout_marginTop="70dp" />
++            android:layout_width="460dp"
++            android:layout_height="352dp"
++            android:layout_marginStart="24dp"
++            android:layout_marginTop="8dp" />
+ 
+         <!-- Straße am Standort, höchstens bis zum Wagen -->
+         <app.opendroiddash.street.StreetView
+@@ -56,14 +57,14 @@
+             android:layout_width="292dp"
+             android:layout_height="wrap_content"
+             android:layout_marginStart="42dp"
+-            android:layout_marginTop="268dp"
++            android:layout_marginTop="362dp"
+             android:orientation="vertical">
+ 
+             <TextView
+                 android:id="@+id/street"
+                 style="@style/Text"
+                 android:lineSpacingMultiplier="0.92"
+-                android:maxLines="2"
++                android:maxLines="1"
+                 android:textSize="32sp"
+                 android:textStyle="bold" />
+ 
+@@ -105,10 +106,11 @@
+         <!-- Laufende Fahrt, öffnet die Seite Fahrten -->
+         <LinearLayout
+             android:id="@+id/trip_row"
+-            android:layout_width="292dp"
++            android:layout_width="wrap_content"
+             android:layout_height="60dp"
+-            android:layout_marginStart="42dp"
+-            android:layout_marginTop="386dp"
++            android:layout_gravity="end"
++            android:layout_marginTop="52dp"
++            android:layout_marginEnd="32dp"
+             android:clickable="true"
+             android:focusable="true"
+             android:gravity="center_vertical"
+diff --git a/app/src/main/res/layout/activity_settings.xml b/app/src/main/res/layout/activity_settings.xml
+index c86a0a8..aece315 100644
+--- a/app/src/main/res/layout/activity_settings.xml
++++ b/app/src/main/res/layout/activity_settings.xml
+@@ -46,11 +46,13 @@
+         <TextView
+             style="@style/Text.Secondary"
+             android:layout_marginBottom="6dp"
+-            android:text="@string/background" />
++            android:text="@string/background"
++            android:visibility="gone" />
+ 
+         <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="204dp"
++            android:visibility="gone"
+             android:baselineAligned="false"
+             android:orientation="horizontal">
+ 
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index 2e492a9..cb0a68c 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -130,7 +130,7 @@
+         <item>Hellblau</item>
+         <item>Rot</item>
+         <item>Grün</item>
+-        <item>Volt</item>
++        <item>Messing</item>
+     </string-array>
+     <string name="background">Hintergrund</string>
+     <string name="black">Schwarz</string>
+diff --git a/app/src/main/res/values/colors.xml b/app/src/main/res/values/colors.xml
+index c044a9e..0440bb3 100644
+--- a/app/src/main/res/values/colors.xml
++++ b/app/src/main/res/values/colors.xml
+@@ -1,57 +1,58 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+     <color name="black">#000000</color>
+-    <color name="background_top">#08090B</color>
+-    <color name="background">#000000</color>
+-    <color name="line">#33FFFFFF</color>
+-    <color name="surface">#0B0C0E</color>
+-    <color name="text">#FFFFFF</color>
+-    <color name="text_secondary">#A6A9AE</color>
++    <color name="background_top">#F6EFDD</color>
++    <color name="background">#E9DEC6</color>
++    <color name="line">#40594527</color>
++    <color name="surface">#FBF5E4</color>
++    <color name="text">#33291C</color>
++    <color name="text_secondary">#75634A</color>
+     <color name="volt">#C8F542</color>
+     <color name="connected">#4CD07D</color>
+     <!-- Verpasste Anrufe, heller als das Rot der Flächen, damit der Text lesbar bleibt. -->
+-    <color name="missed">#FF5C73</color>
++    <color name="missed">#B3261E</color>
+     <!-- Schaltflächen: Verlauf von oben nach unten und Kachel, die gerade gezogen wird, siehe TileDrawable. -->
+-    <color name="tile_top">#F21C1F25</color>
+-    <color name="tile_bottom">#F20E1013</color>
+-    <color name="tile_lifted">#14171B</color>
++    <color name="tile_top">#FFFAEC</color>
++    <color name="tile_bottom">#EDE2CA</color>
++    <color name="tile_lifted">#FFFAEC</color>
+     <!-- Runde Flächen mit Anfangsbuchstaben und leere Albumbilder -->
+-    <color name="badge_top">#343942</color>
+-    <color name="badge_bottom">#1A1D22</color>
+-    <color name="cover_top">#2A2E37</color>
+-    <color name="cover_bottom">#14161B</color>
++    <color name="badge_top">#F3E6C8</color>
++    <color name="badge_bottom">#DCCBA4</color>
++    <color name="cover_top">#F3E6C8</color>
++    <color name="cover_bottom">#DCCBA4</color>
+     <!-- Trennlinien in Listen und Schleier hinter Rückfragen -->
+-    <color name="divider">#1FFFFFFF</color>
+-    <color name="veil">#CC000000</color>
++    <color name="divider">#2E594527</color>
++    <color name="veil">#CCE9DEC6</color>
+     <!-- Karten: je vier Farben von der Nebenstraße bis zur Autobahn, siehe Palette. -->
+     <array name="roads">
+-        <item>#313844</item>
+-        <item>#454E5D</item>
+-        <item>#596476</item>
+-        <item>#6E7B90</item>
++        <item>#D3C5A6</item>
++        <item>#C0AE88</item>
++        <item>#AC966A</item>
++        <item>#957C4C</item>
+     </array>
+     <array name="roads_bright">
+-        <item>#556073</item>
+-        <item>#717E94</item>
+-        <item>#8E9CB3</item>
+-        <item>#A9B7CE</item>
++        <item>#B9A67E</item>
++        <item>#A58F62</item>
++        <item>#8F7748</item>
++        <item>#775F33</item>
+     </array>
+     <array name="roads_far">
+-        <item>#22262E</item>
+-        <item>#3A414D</item>
+-        <item>#4A5362</item>
+-        <item>#5D687B</item>
++        <item>#D9CCB0</item>
++        <item>#C6B591</item>
++        <item>#B39E73</item>
++        <item>#9C8455</item>
+     </array>
+     <array name="roads_near">
+-        <item>#2A303A</item>
+-        <item>#3F4755</item>
+-        <item>#525C6D</item>
+-        <item>#667286</item>
++        <item>#D3C5A6</item>
++        <item>#C0AE88</item>
++        <item>#AC966A</item>
++        <item>#957C4C</item>
+     </array>
+     <array name="roads_trip">
+-        <item>#262B34</item>
+-        <item>#353B46</item>
+-        <item>#464D5A</item>
+-        <item>#566072</item>
++        <item>#D9CCB0</item>
++        <item>#C6B591</item>
++        <item>#B39E73</item>
++        <item>#9C8455</item>
+     </array>
++    <color name="brass">#A98540</color>
+ </resources>
+diff --git a/app/src/main/res/values/personal.xml b/app/src/main/res/values/personal.xml
+index edf5c4a..aca1cda 100644
+--- a/app/src/main/res/values/personal.xml
++++ b/app/src/main/res/values/personal.xml
+@@ -29,7 +29,7 @@
+ 
+     <!-- ========== Look ========== -->
+     <!-- white, blue, red, green, volt -->
+-    <string name="personal_accent" translatable="false">volt</string>
++    <string name="personal_accent" translatable="false">brass</string>
+ 
+     <!-- ========== Region ========== -->
+     <!-- Town for "My roads", spelled as in OpenStreetMap. Empty: the whole map counts. -->
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 5c5b85a..9bb46d2 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -235,7 +235,7 @@
+         <item>Blue</item>
+         <item>Red</item>
+         <item>Green</item>
+-        <item>Volt</item>
++        <item>Brass</item>
+     </string-array>
+     <plurals name="song_count">
+         <item quantity="one">%d song</item>
+diff --git a/app/src/main/res/values/styles.xml b/app/src/main/res/values/styles.xml
+index 9d724a5..28a7482 100644
+--- a/app/src/main/res/values/styles.xml
++++ b/app/src/main/res/values/styles.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
++    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+         <item name="android:windowBackground">@drawable/bg_studio</item>
+         <item name="android:colorBackground">@color/surface</item>
+         <item name="android:colorAccent">@color/text</item>

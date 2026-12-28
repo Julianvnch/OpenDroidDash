@@ -37,7 +37,7 @@ public class RoadMap {
         int level;
         List<Long> members = new ArrayList<>();
         List<Way> border = new ArrayList<>();
-        int south = Integer.MAX_VALUE, north = 0, west = south, east = 0;
+        int south = Integer.MAX_VALUE, north = Integer.MIN_VALUE, west = south, east = north;
 
         /** Gerade-ungerade-Regel über alle Grenzstücke, Löcher zählen damit richtig. */
         boolean contains(int lat, int lon) {
@@ -331,7 +331,7 @@ public class RoadMap {
     }
 
     static void write(List<Way> ways, List<Area> areas, int date, Path target) throws IOException {
-        int minLat = Integer.MAX_VALUE, minLon = minLat, maxLat = 0, maxLon = 0;
+        int minLat = Integer.MAX_VALUE, minLon = minLat, maxLat = Integer.MIN_VALUE, maxLon = maxLat;
         TreeSet<String> labels = new TreeSet<>(), limits = new TreeSet<>();
         for (Way w : ways) {
             labels.add(w.label);

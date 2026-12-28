@@ -75,7 +75,7 @@ public final class KeyPad extends LinearLayout {
         }
         SpannableString label = new SpannableString(key.charAt(0) + " " + key.substring(1));
         label.setSpan(new RelativeSizeSpan(0.7f), 1, label.length(), 0);
-        label.setSpan(new ForegroundColorSpan(0xFFA6A9AE), 1, label.length(), 0);
+        label.setSpan(new ForegroundColorSpan(Palette.secondary()), 1, label.length(), 0);
         return label;
     }
 
@@ -92,7 +92,7 @@ public final class KeyPad extends LinearLayout {
         } else {
             TextView text = new TextView(getContext());
             text.setText(label(key));
-            text.setTextColor(0xFFFFFFFF);
+            text.setTextColor(Palette.text());
             text.setTextSize(32);
             text.setGravity(Gravity.CENTER);
             text.setClickable(true);

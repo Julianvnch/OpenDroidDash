@@ -79,10 +79,14 @@ public final class Streets {
         StreetMap map = open(context);
         synchronized (DRIVEN_LOCK) {
             if (driven == null && map != null) {
-                driven = new DrivenRoads(map, new File(context.getFilesDir(), "strassen.gefahren"), city(context, map));
+                driven = new DrivenRoads(map, drivenFile(context), city(context, map));
             }
             return driven;
         }
+    }
+
+    static File drivenFile(Context context) {
+        return new File(context.getFilesDir(), "strassen.gefahren");
     }
 
     /** Merkt sich die Straßen einer Fahrt; null ohne Karte. Nicht im UI-Thread. */
@@ -133,6 +137,13 @@ public final class Streets {
                 : context.getString(R.string.map_source, date(context));
     }
 
+    /** Wie {@link #source}, für eine Zeile. */
+    public static String shortSource(Context context) {
+        StreetMap map = open(context);
+        return map == null ? "" : map.isDemo() ? context.getString(R.string.map_now_demo)
+                : context.getString(R.string.map_now, date(context));
+    }
+
     /** Datenstand als TT.MM.JJJJ. */
     private static String date(Context context) {
         StreetMap map = open(context);
@@ -140,10 +151,22 @@ public final class Streets {
         return String.format(Locale.ROOT, "%02d.%02d.%04d", date % 100, date / 100 % 100, date / 10000);
     }
 
-    /** Die Karte liegt unkomprimiert in der APK und wird nur eingeblendet, nicht in den Speicher geladen. */
+    /**
+     * Eine Karte vom USB-Stick geht der eingebauten vor. Beide werden nur eingeblendet, nicht in den Speicher geladen;
+     * die eingebaute liegt dafür unkomprimiert in der APK.
+     */
     private static synchronized StreetMap open(Context context) {
         if (shared != null) {
             return shared;
+        }
+        File own = MapImport.file(context);
+        if (own.exists()) {
+            try {
+                shared = MapImport.read(own);
+                return shared;
+            } catch (IOException | RuntimeException e) {
+                Log.w("OpenDroidDash", "Karte vom USB-Stick nicht lesbar", e);
+            }
         }
         try (AssetFileDescriptor file = context.getAssets().openFd("strassen.bin");
                 FileInputStream stream = file.createInputStream()) {

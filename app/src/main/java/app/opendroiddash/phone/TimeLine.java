@@ -8,6 +8,7 @@ import android.view.View;
 
 import app.opendroiddash.media.ProgressView;
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 
 /** Stelle im Titel. Über Bluetooth lässt sich nicht spulen, deshalb ohne Knopf. */
 public final class TimeLine extends View {
@@ -24,7 +25,7 @@ public final class TimeLine extends View {
         super(context, attributes);
         bar.setStrokeCap(Paint.Cap.ROUND);
         bar.setStrokeWidth(6 * density);
-        text.setColor(0xFFA6A9AE);
+        text.setColor(Palette.secondary());
         text.setTextSize(24 * density);
         text.setTypeface(Fonts.regular(context));
     }
@@ -59,7 +60,7 @@ public final class TimeLine extends View {
         float y = 12 * density;
         float left = 4 * density;
         float right = getWidth() - left;
-        bar.setColor(0x40FFFFFF);
+        bar.setColor(Palette.text(0x40));
         canvas.drawLine(left, y, right, y, bar);
         bar.setColor(accent);
         canvas.drawLine(left, y, left + (right - left) * position / music.duration, y, bar);

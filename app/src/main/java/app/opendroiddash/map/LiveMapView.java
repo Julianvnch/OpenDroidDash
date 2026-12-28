@@ -20,6 +20,7 @@ import app.opendroiddash.speed.SpeedMonitor;
 import app.opendroiddash.street.RoadMatcher;
 import app.opendroiddash.street.StreetMap;
 import app.opendroiddash.street.Streets;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.util.Background;
 
 /**
@@ -29,8 +30,6 @@ import app.opendroiddash.util.Background;
  */
 public final class LiveMapView extends View {
     private static final double METERS_PER_DEGREE = 111320;
-    private static final int[] ROADS = {0xFF313844, 0xFF454E5D, 0xFF596476, 0xFF6E7B90};
-    private static final int[] BRIGHT_ROADS = {0xFF556073, 0xFF717E94, 0xFF8E9CB3, 0xFFA9B7CE};
     /** Links davon steht nur Text. */
     private static final float LEFT_DP = 230;
     private static final float LEFT_FADE_DP = 270;
@@ -419,12 +418,12 @@ public final class LiveMapView extends View {
         if (image.bitmap == null) {
             image.bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.RGB_565);
         }
-        image.bitmap.eraseColor(0xFF000000);
+        image.bitmap.eraseColor(Palette.ground());
         StreetMap streets = Streets.map(context);
         image.credit = streets != null && !streets.isDemo();
         if (streets != null) {
             MapCanvas map = new MapCanvas(new Canvas(image.bitmap), size, size, image.lat, image.lon, image.scale);
-            int[] colors = image.bright ? BRIGHT_ROADS : ROADS;
+            int[] colors = Palette.roads(image.bright);
             float[] widths = new float[WIDTHS.length];
             for (int i = 0; i < widths.length; i++) {
                 // Weiter weg schmaler, aber nicht im gleichen Maß, sonst verschwinden kleine Straßen.
@@ -440,10 +439,10 @@ public final class LiveMapView extends View {
     @Override
     protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         float start = leftEdge();
-        left = new LinearGradient(start, 0, start + LEFT_FADE_DP * density, 0, new int[]{0xFF000000, 0xB3000000, 0},
+        left = new LinearGradient(start, 0, start + LEFT_FADE_DP * density, 0, new int[]{Palette.ground(), Palette.ground(0xB3), Palette.ground(0)},
                 new float[]{0, 0.5f, 1}, Shader.TileMode.CLAMP);
-        top = new LinearGradient(0, 0, 0, height * 0.22f, 0xFF000000, 0, Shader.TileMode.CLAMP);
-        bottom = new LinearGradient(0, height, 0, height * 0.8f, 0xFF000000, 0, Shader.TileMode.CLAMP);
+        top = new LinearGradient(0, 0, 0, height * 0.22f, Palette.ground(), Palette.ground(0), Shader.TileMode.CLAMP);
+        bottom = new LinearGradient(0, height, 0, height * 0.8f, Palette.ground(), Palette.ground(0), Shader.TileMode.CLAMP);
         check();
     }
 
@@ -453,7 +452,7 @@ public final class LiveMapView extends View {
             return;
         }
         // Schwarz über die ganze Breite, sonst wäre links eine Kante im Hintergrund zu sehen.
-        canvas.drawColor(0xFF000000);
+        canvas.drawColor(Palette.ground());
         float start = leftEdge();
         canvas.save();
         canvas.clipRect(start, 0, getWidth(), getHeight());
@@ -474,9 +473,9 @@ public final class LiveMapView extends View {
         if (bright) {
             canvas.drawCircle(0, 0, 46, halo);
         }
-        fill.setColor(0xFF0B0C0E);
+        fill.setColor(Palette.surface());
         canvas.drawCircle(0, 0, 22, fill);
-        fill.setColor(bright ? 0xFFFFFFFF : 0xFF7C8088);
+        fill.setColor(bright ? Palette.text() : 0xFF7C8088);
         if (directed) {
             canvas.rotate((float) (pose.heading - turn(pose)));
             canvas.drawPath(arrow, fill);

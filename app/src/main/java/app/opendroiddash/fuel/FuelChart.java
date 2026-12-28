@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.util.Words;
 
 /** Verbrauch der letzten Tankfüllungen als Balken, der Durchschnitt als gestrichelte Linie. */
@@ -31,11 +32,11 @@ public final class FuelChart extends View {
 
     public FuelChart(Context context, AttributeSet attributes) {
         super(context, attributes);
-        label.setColor(0xFFFFFFFF);
+        label.setColor(Palette.text());
         label.setTypeface(Fonts.regular(context));
         label.setTextSize(24 * dp);
         label.setTextAlign(Paint.Align.CENTER);
-        line.setColor(0x80FFFFFF);
+        line.setColor(Palette.text(0x80));
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeWidth(1.5f * dp);
         line.setPathEffect(new DashPathEffect(new float[]{6 * dp, 6 * dp}, 0));

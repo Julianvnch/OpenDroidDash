@@ -144,7 +144,14 @@
     <string name="map_tempo">Zoom out at speed</string>
     <string name="map_bright">Brighter roads</string>
     <string name="map_source">Roads and map: © OpenStreetMap contributors, as of %1$s</string>
-    <string name="map_demo">Demo map: the fictional “Null Island”. For your own region see PERSONALIZE.md</string>
+    <string name="map_demo">Demo map: the fictional “Null Island”. Load your own region under “Map”</string>
+    <string name="map_load">Map from USB stick</string>
+    <string name="map_now_demo">Now: “Null Island”, a made-up island</string>
+    <string name="map_now">Now: OpenStreetMap, as of %1$s</string>
+    <string name="map_load_running">Loading the map …</string>
+    <string name="map_load_no_stick">No USB stick detected</string>
+    <string name="map_load_none">No opendroiddash-map.bin on the stick</string>
+    <string name="map_load_broken">The map on the stick is damaged</string>
     <string name="switch_launcher">Switch launcher</string>
     <string name="launcher">Home screen</string>
     <string name="home_status_default">OpenDroidDash is the home screen. The home button leads here.</string>

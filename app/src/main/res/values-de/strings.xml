@@ -156,7 +156,14 @@
     <string name="map_tempo">Bei Tempo weiter weg</string>
     <string name="map_bright">Hellere Straßen</string>
     <string name="map_source">Straßen und Karte: © OpenStreetMap-Mitwirkende, Stand %1$s</string>
-    <string name="map_demo">Demo-Karte: die erfundene Insel „Null Island“. Eigene Region: siehe PERSONALIZE.md</string>
+    <string name="map_demo">Demo-Karte: die erfundene Insel „Null Island“. Deine Gegend lädst du unter „Karte“</string>
+    <string name="map_load">Karte vom USB-Stick</string>
+    <string name="map_now_demo">Jetzt: Null Island (erfunden)</string>
+    <string name="map_now">OpenStreetMap, Stand %1$s</string>
+    <string name="map_load_running">Karte wird geladen …</string>
+    <string name="map_load_no_stick">Kein USB-Stick erkannt</string>
+    <string name="map_load_none">opendroiddash-map.bin fehlt</string>
+    <string name="map_load_broken">Karte auf dem Stick beschädigt</string>
     <string name="no_limit">kein Limit</string>
     <string name="limit">Limit %1$d</string>
     <string name="too_fast">zu schnell</string>

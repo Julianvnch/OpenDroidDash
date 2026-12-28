@@ -11,6 +11,8 @@ import app.opendroiddash.backup.Backups;
 import app.opendroiddash.radio.Logo;
 import app.opendroiddash.safety.CrashGuard;
 import app.opendroiddash.sound.Sound;
+import app.opendroiddash.street.MapImport;
+import app.opendroiddash.ui.Palette;
 import app.opendroiddash.util.Words;
 
 public final class OpenDroidDashApp extends Application {
@@ -21,12 +23,14 @@ public final class OpenDroidDashApp extends Application {
             return; // Der Nebenprozess beendet nur den alten und startet neu.
         }
         Backups.applyPrepared(this);
+        MapImport.applyPrepared(this);
         CrashGuard.install(this);
         readPersonal();
         Sound.get(this).refresh();
     }
 
     private void readPersonal() {
+        Palette.load(this);
         Words.load(this);
         Logo.load(this);
     }

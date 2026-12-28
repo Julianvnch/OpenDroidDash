@@ -55,7 +55,7 @@ public final class SettingsActivity extends BaseActivity {
         }
         createSwatches();
         car = new CarSection(findViewById(R.id.section_car), look().black, this::applyLook);
-        map = new MapSection(findViewById(R.id.section_map), look().accent);
+        map = new MapSection(this, findViewById(R.id.section_map), look().accent);
         background(R.id.background_studio, R.string.studio, R.drawable.preview_studio, false);
         background(R.id.background_black, R.string.black, R.drawable.preview_black, true);
         ((TextView) findViewById(R.id.map_source))
@@ -88,6 +88,12 @@ public final class SettingsActivity extends BaseActivity {
         resumed = false;
         map.setVisible(false);
         super.onPause();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        map.onPermission(request);
     }
 
     @Override

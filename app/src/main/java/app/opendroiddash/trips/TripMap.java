@@ -11,10 +11,10 @@ import android.graphics.Shader;
 
 import app.opendroiddash.map.MapCanvas;
 import app.opendroiddash.street.StreetMap;
+import app.opendroiddash.ui.Palette;
 
 /** Zeichnet eine Fahrt auf das Straßennetz. Die Ränder laufen aus, damit die Karte auf der Seite liegt. */
 final class TripMap {
-    private static final int[] ROAD_COLORS = {0xFF262B34, 0xFF353B46, 0xFF464D5A, 0xFF566072};
     private static final float[] ROAD_WIDTHS = {1.6f, 2.4f, 3.2f, 4.4f};
     /** Kleinster gezeigter Ausschnitt in Metern, sonst wäre eine kurze Fahrt riesig. */
     private static final double MIN_METERS = 700;
@@ -86,7 +86,7 @@ final class TripMap {
         for (int i = 0; i < widths.length; i++) {
             widths[i] = ROAD_WIDTHS[i] * zoom * density;
         }
-        roads.drawStreets(streets, kind, null, ROAD_COLORS, widths);
+        roads.drawStreets(streets, kind, null, Palette.trip(), widths);
     }
 
     private void fadeEdges() {
@@ -100,7 +100,7 @@ final class TripMap {
     private void fade(float fromX, float fromY, float toX, float toY) {
         Paint paint = new Paint();
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint.setShader(new LinearGradient(fromX, fromY, toX, toY, 0, 0xFF000000, Shader.TileMode.CLAMP));
+        paint.setShader(new LinearGradient(fromX, fromY, toX, toY, Palette.ground(0), Palette.ground(), Shader.TileMode.CLAMP));
         canvas.drawRect(0, 0, width, height, paint);
     }
 
@@ -122,8 +122,8 @@ final class TripMap {
         canvas.drawPath(path, line(0x26000000 | accent & 0xFFFFFF, 16));
         canvas.drawPath(path, line(0x40000000 | accent & 0xFFFFFF, 10));
         canvas.drawPath(path, line(accent, 5));
-        dot(trip, 0, 0xFF0B0C0E);
-        dot(trip, trip.size - 1, 0xFFFFFFFF);
+        dot(trip, 0, Palette.surface());
+        dot(trip, trip.size - 1, Palette.text());
     }
 
     /** Start als Ring, Ziel gefüllt. */
@@ -131,9 +131,9 @@ final class TripMap {
         float x = roads.x(trip.lon[index] / 1e6);
         float y = roads.y(trip.lat[index] / 1e6);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(0xFF000000);
+        paint.setColor(Palette.ground());
         canvas.drawCircle(x, y, 11 * density, paint);
-        paint.setColor(0xFFFFFFFF);
+        paint.setColor(Palette.text());
         canvas.drawCircle(x, y, 8.5f * density, paint);
         paint.setColor(fill);
         canvas.drawCircle(x, y, 5 * density, paint);

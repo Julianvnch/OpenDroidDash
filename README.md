@@ -2,9 +2,13 @@
 
 **The Android tablet in your car, completely rebuilt with AI. And you can rebuild it again, just by saying what you want.**
 
+### [⬇ Download the app](https://github.com/Julianvnch/OpenDroidDash/releases/latest)
+
 [Deutsch](README.de.md) · [Rebuild it](REMAKE.md) · [Your values](PERSONALIZE.md) · [Install](docs/INSTALLATION.md) · [Manual](docs/MANUAL.md)
 
-![A car tablet showing speed, speed limit, street, a silver Tesla Model 3 and the radio station WDR 2](docs/images/home.webp)
+![The home screen before and after the sentence "Everything in warm white and brass, like a 1960s dashboard."](docs/images/before-after.webp)
+
+One wish, two drafts to choose from, and the app changes its look. This one is ready to try: [designs](designs/README.md).
 
 ## What is this?
 
@@ -17,6 +21,8 @@ The hardware is usually fine. The software that comes with it often is not.
 OpenDroidDash replaces that software: home screen, radio, music, phone, map, trip log. It was built by describing what the
 screen should do to an AI, [Claude](https://claude.com/claude-code). All of it is open here, so you can do the same: take it
 as it is, change a detail, or have the whole thing redesigned.
+
+![A car tablet showing speed, speed limit, street, a silver Tesla Model 3 and the radio station WDR 2](docs/images/home.webp)
 
 ![Three steps: say what you want, AI rebuilds the app, install it and drive](docs/images/how.webp)
 
@@ -101,6 +107,8 @@ stay in a folder that is never uploaded.
 Claude shows you drafts first and builds the one you pick. With another AI, copy the prompt from [REMAKE.md](REMAKE.md) or
 [PERSONALIZE.md](PERSONALIZE.md). There you also find more ideas.
 
+Built a look of your own? [Show it here](designs/README.md#add-yours).
+
 ## What it can do now
 
 | | |
@@ -133,11 +141,10 @@ scripts/drive.py
 
 ## Put it into your car
 
-```bash
-source scripts/env.sh && ./gradlew :app:assembleRelease
-```
+1. [Download the APK](https://github.com/Julianvnch/OpenDroidDash/releases/latest), or build your own version, see below.
+2. Copy it to a USB stick and open it on the car tablet.
+3. The app starts with the map of a made-up island. For your own region, [load a map](#the-map-of-your-region).
 
-Copy `app/build/outputs/apk/release/app-release.apk` to a USB stick and open it on the car tablet.
 [INSTALLATION.md](docs/INSTALLATION.md) explains every step and the way back.
 
 - **You risk little.** It is a normal app at first. The original stays installed, and you decide when to switch.
@@ -145,13 +152,34 @@ Copy `app/build/outputs/apk/release/app-release.apk` to a USB stick and open it 
 - **It leaves the car alone.** No root, no firmware, no access to the CAN bus.
 - **Your data stays with you.** The app has no internet permission. No account, no ads.
 
-Keep the file `~/.android/debug.keystore` on your computer. It signs the app, and Android only accepts updates with the same key.
+### The map of your region
+
+A computer with Java 17 builds it from OpenStreetMap. Any area from [download.geofabrik.de](https://download.geofabrik.de) works:
+
+```bash
+scripts/map.sh europe/germany/bremen
+```
+
+Copy the file `personal/assets/strassen.bin` to a USB stick, plug it into the car tablet and tap **Settings > Map > Map from USB
+stick**. You do not have to rebuild the app for this. Outside Germany, districts can be missing and limits in mph stay empty.
+
+### Your own version
+
+```bash
+source scripts/env.sh && ./gradlew :app:assembleRelease
+```
+
+The result is `app/build/outputs/apk/release/app-release.apk`. Your computer signs it with its own key, and Android only accepts
+updates with the same key. So keep the file `~/.android/debug.keystore`. If the downloaded app is already installed, back up to a
+USB stick, uninstall it and then install yours.
 
 ## How far it is
 
 It grew out of a private version that runs in one car, on a device with Android 9 and 1280 × 720 pixels. This public version has
 so far been tested in the emulator. Reports from other cars help a lot. Still missing: miles and gallons, a layout for right-hand drive, portrait
 screens.
+
+If you like the idea, a star helps other people find it.
 
 Speed and limits are an aid. What counts are the signs on the road and your speedometer.
 

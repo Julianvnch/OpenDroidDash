@@ -14,6 +14,7 @@ import android.view.animation.DecelerateInterpolator;
 import java.util.List;
 
 import app.opendroiddash.ui.Fonts;
+import app.opendroiddash.ui.Palette;
 
 /** Frequenzband zum Ziehen: Der Zeiger steht, das Band wandert. Tippen auf ein Logo stellt den Sender ein. */
 public final class ScaleView extends DialView {
@@ -26,7 +27,7 @@ public final class ScaleView extends DialView {
     /** So nah rastet ein auslaufendes Band auf einem Sender ein. */
     private static final int CATCH_KHZ = 300;
 
-    private final Paint tick = stroke(1.4f, 0xFFFFFFFF);
+    private final Paint tick = stroke(1.4f, Palette.text());
     private final Paint pointer = stroke(5, 0);
     private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint number = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -41,11 +42,11 @@ public final class ScaleView extends DialView {
 
     public ScaleView(Context context, AttributeSet attributes) {
         super(context, attributes);
-        dot.setColor(0xFFFFFFFF);
+        dot.setColor(Palette.text());
         number.setTypeface(Fonts.regular(context));
         number.setTextSize(25 * dp);
         number.setTextAlign(Paint.Align.CENTER);
-        number.setColor(0xFFA6A9AE);
+        number.setColor(Palette.secondary());
     }
 
     @Override
