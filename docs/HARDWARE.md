@@ -1,7 +1,7 @@
 # Head units
 
-OpenDroidDash needs Android 5.0 and a landscape screen. It runs best where it was developed: Android 9 on a MediaTek MT8163
-with 1 GB of memory and 1280 × 720 pixels.
+OpenDroidDash needs Android 5.0 and a landscape screen. It runs best where it was developed: on an AWESAFE PX9 Pro
+with a MediaTek MT8163, 1 GB of memory, 1280 × 720 pixels and Android 9, which the unit itself displays as 13.
 
 Head units often claim a newer Android than they have. Settings > System > Diagnostics shows the real one: compare
 "Displayed version" with "API level".
@@ -16,6 +16,46 @@ Head units often claim a newer Android than they have. Settings > System > Diagn
 | Track titles | apps that report their playback to Android. Some CarPlay apps do not |
 
 On other units, radio and phone open the app you choose. Speed, map and trips stay the same.
+
+## What has been tried
+
+| Unit | Result |
+|---|---|
+| AWESAFE PX9 Pro, MT8163, Android 9, 1280 × 720 | The private version this project grew out of runs there as launcher. Speed, street and speed limit, recognising CarPlay, radio and music apps are confirmed. The radio and phone pages were built for its apps, but nobody has confirmed them in the car yet |
+| Emulator, Android 8.1, 1280 × 720 | Home screen, map, trips, My roads, settings and radio, with a stand-in for the vendor's radio app |
+| Emulator, Android 12, 1024 × 600 | Home screen, settings, app list and trip recording work. Radio and phone open the apps of the system |
+
+## Units built the same way
+
+The AWESAFE PX9 Pro is one of many units on a platform called HCN or Hengchen. Three things identify it, all shown on the page about
+the device in the Android settings: platform `MT8163`, a build number starting with `AJ_`, an MCU version starting with
+`CVD1810-WJ`. The radio and phone pages talk to the vendor's apps of this platform.
+
+| Unit | Build number | MCU version | Source |
+|---|---|---|---|
+| **AWESAFE PX9 Pro** | `AJ_2024.09.28.12_3_1224` | `CVD1810-WJ_23.12.12_399` | our own unit |
+| Junsun V1 PRO.C | `AJ_2024.09.28.12_3_2424` | `CVD1810-WJ_23.12.12_399` | [owner's report](https://github.com/edman01/radio-plus-open/issues/6). Radio app `V.1.0.2409121625`, [the same version](https://github.com/edman01/radio-plus-open/blob/main/docs/COMPATIBILITY.md) as on the AWESAFE |
+| Junsun V1 Pro | `AJ_2024.09.28.12_3_2224` | `CVD1810-WJ_23.12.12_399` | [owner's notes](https://github.com/nohren/car-hacking-junsun-v1-pro) |
+| Junsun, 1280 × 720 | `AJ_2025.10.11` | `CVD1810-WJ_23.12.12_399` | [forum post](https://www.elektroda.pl/rtvforum/topic4158379.html) |
+| ESSGOO, 4 GB | `AJ_2024.12.19.11_3_2424` | `CVD1810-WJ_23.12.12_399` | [forum post](https://xdaforums.com/t/essgoo-aj_2024-12-19-android-14-head-unit.4717901/). It does not name the chip |
+| No brand, in a Mercedes, 1024 × 600 | `AJ_2024.12.19.11_3_2224` | `CVD1810-WJ_24.04.24_399` | [forum post](https://xdaforums.com/t/request-for-stable-firmware-for-mt8163-mercedes-head-unit.4761468/) |
+| Junsun V1 Plus, chip UIS8581A | `UIS8581_ZE_2026.03.17.12_6` | `ZA001-24.07.04_409` | [owner's report](https://github.com/edman01/radio-plus-open/issues/18). Another chip, but the same `com.hcn` apps |
+
+Apart from the AWESAFE, nobody has tried OpenDroidDash on these units. Brands change what is inside without changing the name, so
+compare the three values and not the brand.
+
+**Newer firmware:** On MT8163 units the vendor's radio app uses
+[other command numbers](https://github.com/edman01/radio-plus-open/blob/main/docs/COMPATIBILITY.md) in builds from 2026, seen in `AJ_2026.07.15` and `AJ_2026.10.16`. OpenDroidDash
+only knows the older ones, so its radio page may not work there. The vendor's radio app still opens from the app list. Do not
+install firmware from another unit to change this, it can make yours unusable.
+
+## Other units
+
+The [second list in the README](../README.md#other-units-by-car) shows units that should work going by the data of their makers. Nobody
+has reported on them yet. Very wide screens such as 1920 × 720 are untested, and on Android 13 to 15 it has not run so far.
+
+Before you buy a unit, check four things: real Android instead of Linux, a landscape screen, GPS, and whether it lets you install
+apps from a USB stick.
 
 ## Report a head unit
 

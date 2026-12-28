@@ -8,8 +8,11 @@
 
 ## What is this?
 
-Many cars have an Android tablet in the dashboard, a "head unit" bought for little money. The hardware is fine, the software
-that comes with it usually is not.
+Older cars are often still good, only their radio is from another time: no CarPlay, no map, a tiny display. That is why there are
+replacement units for many models. They are Android tablets in the shape of the original radio. You take the old one out, plug
+the new one in, and the car has a touchscreen with CarPlay and Android Auto.
+
+The hardware is usually fine. The software that comes with it often is not.
 
 OpenDroidDash replaces that software: home screen, radio, music, phone, map, trip log. It was built by describing what the
 screen should do to an AI, [Claude](https://claude.com/claude-code). All of it is open here, so you can do the same: take it
@@ -18,6 +21,53 @@ as it is, change a detail, or have the whole thing redesigned.
 ![Three steps: say what you want, AI rebuilds the app, install it and drive](docs/images/how.webp)
 
 You do not need to write code.
+
+## Which units and cars does it fit?
+
+What counts is the tablet, not the car. The same tablet is sold under many brands, with a frame for each car.
+
+### Supported units
+
+| Unit | Status |
+|---|---|
+| **AWESAFE PX9 Pro** (MT8163) | ✅ Runs. OpenDroidDash was developed on this unit |
+| **Junsun V1 PRO.C** (MT8163) | Same platform, even the same version of the radio app |
+| **Junsun V1 Pro** (MT8163) | Same platform. The name is also used for units with another chip |
+| **ESSGOO** with a build number `AJ_…` | Same platform |
+| **Units without a brand** with MT8163 and `AJ_…` | Same platform |
+| **Junsun V1 Plus** (UIS8581A) | Another chip, but the same radio and phone apps underneath |
+
+Only the AWESAFE has been tried. The others are built the same way according to their owners' reports, so the radio and phone pages
+have a good chance there too. If you have one, [tell us how it went](https://github.com/Julianvnch/OpenDroidDash/issues/new?template=problem.md).
+
+**Is yours one of them?** Open the Android settings of the unit, then the page about the device. It fits if the platform is `MT8163`,
+the build number starts with `AJ_` and the MCU version with `CVD1810-WJ`.
+The V1 Plus shows other values. Sources and details: [HARDWARE.md](docs/HARDWARE.md).
+
+### Other units, by car
+
+Any unit with **real Android, 5.0 or later**, a landscape screen and GPS should work. Radio and phone then usually open the apps
+that came with it. Some examples that meet this according to their makers:
+
+| Car | Example of a unit | Android | Screen |
+|---|---|---|---|
+| VW Golf 5 and 6, Passat B6 and B7, Polo 5, Touran, Tiguan, some Skoda and Seat | [XTRONS PX74MTVGS](https://xtrons.com/product/volkswagen-seat-skoda-android-14-octa-core-4gb-ram-64gb-rom-global-4g-lte-solution-px74mtvgs/) | 14 | 1280 × 720 |
+| BMW 3 Series E90 to E93 | [Eonon GA9465B](https://www.eonon.com/Android-Car-GPS/Vehicle-Specific-GPS/Eonon-BMW-E90-E91-E92-E93-Android-10-Car-Stereo-9-Inch-IPS-Full-Touchscreen-Car-GPS-Navigation-Head-Unit-with-Built-in-Apple-Car-Auto-Play-DSP.html) | 10 | 1024 × 600 |
+| BMW 5 Series E39 | [XTRONS IDS7039BL](https://xtrons.com/product/bmw-e39-android-15-octa-core-64gb-rom-ips-screen-carplay-android-auto-ids7039bl/) | 15 | 1024 × 600 |
+| Mercedes A-Class W169, B-Class W245, Vito and Viano W639, Sprinter W906 | [XTRONS IMHP94M245](https://xtrons.co.uk/product/xtrons-9-android-14-car-stereo-for-mercedes-benz-volkswagen-crafter-8-core-8gb-ram-128gb-ssd-wireless-carplay-android-auto-dual-bluetooth-inclinometer-imhp94m245/) | 14 | 1280 × 720 |
+| Fiat 500 (2007 to 2015) | [XTRONS IQ7450FLCP](https://xtrons.com/product/fiat-500-qualcomm-665-android-14-octa-core-8gb-ram-256gb-rom-hdmi-output-iq7450flcp/) | 14 | 1024 × 600 |
+| Mazda 3 (2004 to 2009) | [Eonon GA9451B](https://www.eonon.com/Android-Car-GPS/Vehicle-Specific-GPS/Eonon-Mazda-3-Android-10-Car-Stereo-9-Inch-IPS-Full-Touchscreen-Car-GPS-Navigation-Radio-with-Built-in-CarPlay-and-DSP.html) | 10 | 1024 × 600 |
+| Toyota RAV4 (2007 to 2011) | [Dasaita 8″](https://www.dasaita.com/products/dasaita-8-inch-car-stereo-for-toyota-rav4-2007-2011-lhd-8gb-128gb) | 13 | 1280 × 720 |
+| Cars with a standard double-DIN slot | [ATOTO S8 9″](https://www.atotodirect.com/products/atoto-s8-android-double-din-car-stereo) | 13 | 1280 × 800 |
+
+**None of the units in this second list has been tested yet.** They are examples, not recommendations. Check with the seller that
+the unit fits your year and trim.
+
+It does **not** run on
+
+- CarPlay radios with Linux instead of Android. They look the same but cannot install Android apps. Look at the operating system before
+  you buy.
+- the screen your car maker built in. The Tesla in the pictures is a picture, the app does not run in a Tesla.
 
 ## Say it, get it
 

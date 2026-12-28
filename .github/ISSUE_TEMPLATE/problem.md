@@ -5,7 +5,7 @@ about: Something does not work, or your head unit behaves differently
 
 **What happened, and what did you expect?**
 
-**Head unit** (model, Android version, screen size)
+**Head unit** (brand and model, Android version, screen size, and from the page about the device: platform, build number, MCU version)
 
 **OpenDroidDash version**
 
