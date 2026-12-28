@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#000000</color>
+    <color name="background_top">#08090B</color>
+    <color name="background">#000000</color>
+    <color name="line">#33FFFFFF</color>
+    <color name="surface">#0B0C0E</color>
+    <color name="text">#FFFFFF</color>
+    <color name="text_secondary">#A6A9AE</color>
+    <color name="volt">#C8F542</color>
+    <color name="connected">#4CD07D</color>
+    <!-- Verpasste Anrufe, heller als das Rot der Flächen, damit der Text lesbar bleibt. -->
+    <color name="missed">#FF5C73</color>
+</resources>

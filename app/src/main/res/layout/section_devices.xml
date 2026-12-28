@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/section_devices"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingBottom="@dimen/gap"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ListView
+                android:id="@+id/devices"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="#1FFFFFFF"
+                android:dividerHeight="1dp"
+                android:fadingEdgeLength="28dp"
+                android:listSelector="@android:color/transparent"
+                android:requiresFadingEdge="vertical"
+                android:scrollbarStyle="outsideOverlay" />
+
+            <TextView
+                android:id="@+id/devices_empty"
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:maxLines="4"
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/devices_search"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:tag="tile" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="400dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="28dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/switch_power"
+            style="@style/Tile"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/phone_bluetooth" />
+
+            <app.opendroiddash.ui.SwitchView
+                android:id="@+id/power_state"
+                android:layout_width="64dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/switch_connect"
+            style="@style/Tile"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/phone_auto_connect" />
+
+            <app.opendroiddash.ui.SwitchView
+                android:id="@+id/connect_state"
+                android:layout_width="64dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/switch_answer"
+            style="@style/Tile"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/phone_auto_answer" />
+
+            <app.opendroiddash.ui.SwitchView
+                android:id="@+id/answer_state"
+                android:layout_width="64dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/devices_radio"
+            style="@style/Text.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:maxLines="2" />
+
+        <TextView
+            android:id="@+id/devices_original"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:tag="tile"
+            android:text="@string/phone_original_short" />
+    </LinearLayout>
+</LinearLayout>

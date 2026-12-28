@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/CarStudio.java. Pixels in the 1392 x 900 picture. -->
+<resources>
+    <!-- Number plate: upper left, upper right, lower right, lower left, x and y each. -->
+    <string name="scene_sedan_plate" translatable="false">545.5 472.4 608.8 485.3 611.6 511.4 548.3 497.2</string>
+    <!-- Headlights: near and far one. -->
+    <string name="scene_sedan_lights" translatable="false">721.7 436.4 557.0 410.9</string>
+</resources>

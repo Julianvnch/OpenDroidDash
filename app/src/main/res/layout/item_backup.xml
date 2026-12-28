@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eine Sicherung auf dem Stick; ein Tipp holt sie zurück -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Tile"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    android:layout_marginTop="12dp"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingStart="22dp"
+    android:paddingEnd="22dp">
+
+    <TextView
+        android:id="@+id/backup_date"
+        style="@style/Text"
+        android:includeFontPadding="false" />
+
+    <TextView
+        android:id="@+id/backup_contents"
+        style="@style/Text.Secondary"
+        android:layout_marginTop="4dp"
+        android:includeFontPadding="false" />
+</LinearLayout>

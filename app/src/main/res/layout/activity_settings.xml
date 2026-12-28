@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <include android:id="@+id/tab_look" layout="@layout/item_tab"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+
+        <include android:id="@+id/tab_car" layout="@layout/item_tab"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="@dimen/gap" />
+
+        <include android:id="@+id/tab_map" layout="@layout/item_tab"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="@dimen/gap" />
+
+        <include android:id="@+id/tab_fields" layout="@layout/item_tab"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="@dimen/gap" />
+
+        <include android:id="@+id/tab_system" layout="@layout/item_tab"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="@dimen/gap" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/section_look"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="@dimen/screen_padding"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:layout_marginBottom="6dp"
+            android:text="@string/background" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="204dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/background_studio"
+                layout="@layout/item_background"
+                android:layout_width="296dp"
+                android:layout_height="match_parent" />
+
+            <include
+                android:id="@+id/background_black"
+                layout="@layout/item_background"
+                android:layout_width="296dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp"
+            android:text="@string/accent" />
+
+        <LinearLayout
+            android:id="@+id/swatches"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/section_car"
+        layout="@layout/section_car" />
+
+    <include
+        android:id="@+id/section_map"
+        layout="@layout/section_map" />
+
+    <LinearLayout
+        android:id="@+id/section_fields"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="@dimen/screen_padding"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:layout_marginBottom="10dp"
+            android:text="@string/start_page" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="124dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/slot_large"
+                layout="@layout/item_slot"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/slot_middle"
+                layout="@layout/item_slot"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/slot_small"
+                layout="@layout/item_slot"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/rail" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="124dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/slot_navigation"
+                layout="@layout/item_slot"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/slot_phone"
+                layout="@layout/item_slot"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/section_system"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/gap"
+        android:paddingEnd="@dimen/screen_padding"
+        android:visibility="gone">
+
+        <include
+            android:id="@+id/row_backup"
+            layout="@layout/item_row_link"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginTop="@dimen/gap"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/row_android"
+                layout="@layout/item_row_link"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/row_diagnostics"
+                layout="@layout/item_row_link"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginTop="@dimen/gap"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/row_launcher"
+                layout="@layout/item_row_link"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/row_media"
+                layout="@layout/item_row_link"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/map_source"
+            style="@style/Text.Secondary"
+            android:layout_marginTop="24dp" />
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:text="@string/photo_credit" />
+    </LinearLayout>
+</LinearLayout>

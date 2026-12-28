@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Text"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:background="@null"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:tag="tile" />

@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'OpenDroidDash'
+include ':app'
+// Nur für den Emulator: Attrappen von ZLINK5 und der Radio- und Bluetooth-App. Niemals auf dem Autoradio installieren.
+include ':testapps:fakezlink', ':testapps:funk', ':testapps:btservice', ':testapps:btapp'

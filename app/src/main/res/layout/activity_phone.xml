@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/phone_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginStart="@dimen/screen_padding"
+            android:layout_marginTop="@dimen/gap"
+            android:layout_marginEnd="@dimen/screen_padding"
+            android:layout_marginBottom="@dimen/gap"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include android:id="@+id/tab_dial" layout="@layout/item_tab"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+
+            <include android:id="@+id/tab_contacts" layout="@layout/item_tab"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:layout_marginStart="12dp" />
+
+            <include android:id="@+id/tab_calls" layout="@layout/item_tab"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:layout_marginStart="12dp" />
+
+            <include android:id="@+id/tab_music" layout="@layout/item_tab"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:layout_marginStart="12dp" />
+
+            <include android:id="@+id/tab_devices" layout="@layout/item_tab"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <app.opendroiddash.ui.PagerView
+            android:id="@+id/pager"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Laufendes Gespräch, auf jeder Seite erreichbar -->
+        <LinearLayout
+            android:id="@+id/call_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginStart="@dimen/screen_padding"
+            android:layout_marginEnd="@dimen/screen_padding"
+            android:layout_marginBottom="@dimen/gap"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/call_name"
+                    style="@style/Text"
+                    android:includeFontPadding="false"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/call_state"
+                    style="@style/Text.Secondary"
+                    android:layout_marginTop="2dp"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/call_switch"
+                style="@style/Text"
+                android:layout_width="240dp"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:tag="tile" />
+
+            <ImageButton
+                android:id="@+id/call_accept"
+                android:layout_width="170dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_call"
+                android:contentDescription="@string/phone_accept"
+                android:padding="18dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_call"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/call_end"
+                android:layout_width="170dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_hang_up"
+                android:contentDescription="@string/phone_hang_up"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_hang_up" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/phone_failed"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/Text"
+            android:layout_width="640dp"
+            android:gravity="center"
+            android:maxLines="4"
+            android:text="@string/phone_failed"
+            android:textColor="@color/text_secondary" />
+
+        <Button
+            android:id="@+id/open_original"
+            style="@style/ActionButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/phone_original" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Symbolleiste links, Seite rechts. BaseActivity setzt die Seite ein. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <app.opendroiddash.ui.AmbientView
+        android:id="@+id/frame_ambient"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/rail"
+            android:layout_width="@dimen/rail"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextClock
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:layout_height="84dp"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:gravity="center"
+                android:textStyle="bold" />
+
+            <include android:id="@+id/rail_home" layout="@layout/view_rail_item"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/rail_navigation" layout="@layout/view_rail_item"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/rail_phone" layout="@layout/view_rail_item"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/rail_apps" layout="@layout/view_rail_item"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/rail_settings" layout="@layout/view_rail_item"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/rail_line"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/line" />
+
+        <FrameLayout
+            android:id="@+id/page"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_flat"
+    android:orientation="vertical"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:id="@+id/cover"
+        android:layout_width="@dimen/cover_album"
+        android:layout_height="@dimen/cover_album"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <TextView
+        android:id="@+id/song_title"
+        style="@style/Text"
+        android:layout_width="match_parent"
+        android:layout_marginTop="8dp"
+        android:textSize="26sp" />
+
+    <TextView
+        android:id="@+id/song_artist"
+        style="@style/Text.Secondary"
+        android:layout_width="match_parent" />
+</LinearLayout>

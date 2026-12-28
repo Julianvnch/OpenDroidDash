@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Titel, Interpret oder Ordner in der Musik -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    android:background="@drawable/bg_flat"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="40dp">
+
+    <ImageView
+        android:id="@+id/cover"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/song_title"
+            style="@style/Text"
+            android:layout_width="match_parent" />
+
+        <TextView
+            android:id="@+id/song_artist"
+            style="@style/Text.Secondary"
+            android:layout_width="match_parent" />
+    </LinearLayout>
+
+    <app.opendroiddash.library.PlayingView
+        android:id="@+id/song_playing"
+        android:layout_width="34dp"
+        android:layout_height="30dp"
+        android:layout_marginEnd="20dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/song_duration"
+        style="@style/Text.Secondary" />
+
+    <ImageView
+        android:id="@+id/song_more"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:alpha="0.6"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_next"
+        android:visibility="gone" />
+</LinearLayout>

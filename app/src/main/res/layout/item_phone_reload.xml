@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erste Zeile der Kontakte und Anrufe -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/touch_target"
+    android:background="@drawable/bg_flat"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <ImageView
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_marginStart="13dp"
+        android:layout_marginEnd="33dp"
+        android:alpha="0.65"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_refresh" />
+
+    <TextView
+        android:id="@+id/reload_text"
+        style="@style/Text.Secondary" />
+</LinearLayout>

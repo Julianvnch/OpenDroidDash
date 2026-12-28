@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Für Tempo, Straße und Fahrten, wird erst beim Tippen auf das Instrument erfragt. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Fahrten laufen weiter, während CarPlay vorn ist. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Musik auf dem Radio und auf USB-Sticks, wird erst beim Öffnen der Musik erfragt. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- Musik läuft auch bei ausgeschaltetem Bildschirm weiter. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Der Equalizer wirkt auf den gesamten Ton. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- Telefon: Zustand des Bluetooths, dazu Kontakte und Anrufliste, die erst dort erfragt werden. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- Ab Android 11 sind andere Apps nur sichtbar, wenn sie hier angefragt werden. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <package android:name="com.zjinnova.zlink" />
+        <package android:name="com.hcn.autoradio" />
+        <package android:name="com.hcn.bluetoothservice" />
+        <package android:name="com.autochips.bluetooth" />
+    </queries>
+
+    <application
+        android:name=".OpenDroidDashApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="landscape"
+            android:stateNotNeeded="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Macht OpenDroidDash als Start-Launcher wählbar. Standardmäßig aus, damit die Installation
+            allein das Verhalten des Radios nicht ändert. HomeController schaltet den Alias um.
+        -->
+        <activity-alias
+            android:name=".HomeAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".apps.AppsActivity"
+            android:exported="false"
+            android:label="@string/apps"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".trips.TripsActivity"
+            android:exported="false"
+            android:label="@string/trips"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".trips.RoadsActivity"
+            android:exported="false"
+            android:label="@string/roads"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".sport.StopwatchActivity"
+            android:exported="false"
+            android:label="@string/stopwatch"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".media.PlayerActivity"
+            android:exported="false"
+            android:label="@string/music"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".library.LibraryActivity"
+            android:exported="false"
+            android:label="@string/music"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".sound.SoundActivity"
+            android:exported="false"
+            android:label="@string/equalizer"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".radio.RadioActivity"
+            android:exported="false"
+            android:label="@string/radio"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".phone.PhoneActivity"
+            android:exported="false"
+            android:label="@string/phone"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".fuel.FuelActivity"
+            android:exported="false"
+            android:label="@string/fuel"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".fuel.RefuelActivity"
+            android:exported="false"
+            android:label="@string/refuel"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".car.PlateActivity"
+            android:exported="false"
+            android:label="@string/car_plate"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".radio.StylesActivity"
+            android:exported="false"
+            android:label="@string/radio_styles"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".radio.LogoActivity"
+            android:exported="false"
+            android:label="@string/radio_choose_logo"
+            android:screenOrientation="landscape" />
+
+        <service
+            android:name=".trips.TripService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <service
+            android:name=".library.PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Nur damit freigegebene Titel, Cover und Pause der Musik-App erreichbar sind; liest keine Benachrichtigungen. -->
+        <service
+            android:name=".media.MediaAccess"
+            android:exported="true"
+            android:label="@string/media_access"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".settings.SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".home.HomeActivity"
+            android:exported="false"
+            android:label="@string/launcher"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".backup.BackupActivity"
+            android:exported="false"
+            android:label="@string/backup"
+            android:screenOrientation="landscape" />
+
+        <!-- Startet OpenDroidDash neu, nachdem eine Sicherung zurückgeholt wurde. -->
+        <activity
+            android:name=".backup.RestartActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:process=":neustart"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".diagnostics.DiagnosticsActivity"
+            android:exported="false"
+            android:label="@string/diagnostics"
+            android:screenOrientation="landscape" />
+    </application>
+</manifest>

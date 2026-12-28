@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/CarStudio.java. Pixels in the 1392 x 900 picture. -->
+<resources>
+    <!-- Number plate: upper left, upper right, lower right, lower left, x and y each. -->
+    <string name="scene_van_plate" translatable="false">547.5 447.3 608.8 458.7 610.7 484.4 549.5 471.8</string>
+    <!-- Headlights: near and far one. -->
+    <string name="scene_van_lights" translatable="false">707.3 384.5 548.2 365.5</string>
+</resources>

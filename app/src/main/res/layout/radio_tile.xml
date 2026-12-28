@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sender in der Liste -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Tile"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:paddingStart="18dp"
+    android:paddingEnd="20dp">
+
+    <app.opendroiddash.radio.LogoView
+        android:id="@+id/tile_logo"
+        android:layout_width="138dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center_vertical"
+        android:tag="left" />
+
+    <TextView
+        android:id="@+id/tile_text"
+        style="@style/Text"
+        android:layout_gravity="center_vertical|end"
+        android:textSize="27sp" />
+</FrameLayout>

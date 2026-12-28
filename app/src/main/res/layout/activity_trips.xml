@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/title"
+                style="@style/Text.Title"
+                android:text="@string/trips" />
+
+            <TextView
+                android:id="@+id/route"
+                style="@style/Text.Secondary"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/page_number"
+            style="@style/Text.Secondary"
+            android:layout_marginStart="@dimen/gap"
+            android:layout_marginEnd="8dp"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/fuel"
+            style="@style/HeaderButton"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/fuel"
+            android:src="@drawable/ic_fuel" />
+
+        <ImageButton
+            android:id="@+id/delete"
+            style="@style/HeaderButton"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/trip_delete"
+            android:src="@drawable/ic_delete"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/previous"
+            style="@style/HeaderButton"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/newer_trip"
+            android:src="@drawable/ic_prev"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/next"
+            style="@style/HeaderButton"
+            android:layout_marginStart="@dimen/gap"
+            android:contentDescription="@string/older_trip"
+            android:src="@drawable/ic_next"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/empty"
+        style="@style/Text"
+        android:layout_width="520dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:maxLines="3"
+        android:text="@string/trips_empty"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/trip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/header"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/gap"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/trip_map_height"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="@dimen/trip_map_width"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/map"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/trip_way" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="28dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <include android:id="@+id/row_way" layout="@layout/item_value"
+                    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                <include android:id="@+id/row_time" layout="@layout/item_value"
+                    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                <include android:id="@+id/row_average" layout="@layout/item_value"
+                    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                <include android:id="@+id/row_max" layout="@layout/item_value"
+                    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                <include android:id="@+id/row_standing" layout="@layout/item_value"
+                    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+                <include android:id="@+id/row_cost" layout="@layout/item_value"
+                    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Secondary"
+            android:layout_marginTop="8dp"
+            android:text="@string/trip_chart" />
+
+        <app.opendroiddash.trips.SpeedChart
+            android:id="@+id/chart"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- Rückfrage vor dem Löschen -->
+    <FrameLayout
+        android:id="@+id/confirm"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="560dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@null"
+            android:clickable="true"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:tag="tile">
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:gravity="center"
+                android:text="@string/trip_delete_question" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/confirm_no"
+                    style="@style/ActionButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/cancel" />
+
+                <Button
+                    android:id="@+id/confirm_yes"
+                    style="@style/ActionButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/gap"
+                    android:layout_weight="1"
+                    android:text="@string/delete" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

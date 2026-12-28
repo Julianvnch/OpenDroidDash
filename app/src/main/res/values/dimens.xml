@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alle Maße beziehen sich auf den Entwurf mit 1024 × 600, siehe DesignScale. -->
+<resources>
+    <dimen name="rail">96dp</dimen>
+    <dimen name="screen_padding">24dp</dimen>
+    <dimen name="gap">16dp</dimen>
+    <dimen name="touch_target">76dp</dimen>
+    <dimen name="header">100dp</dimen>
+    <dimen name="app_icon">100dp</dimen>
+    <dimen name="cover">72dp</dimen>
+    <dimen name="cover_bar">76dp</dimen>
+    <dimen name="cover_album">205dp</dimen>
+    <dimen name="cover_large">380dp</dimen>
+    <dimen name="trip_map_width">556dp</dimen>
+    <dimen name="trip_map_height">296dp</dimen>
+    <dimen name="roads_map_width">500dp</dimen>
+    <dimen name="roads_map_height">452dp</dimen>
+</resources>

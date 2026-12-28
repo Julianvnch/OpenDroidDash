@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingTop="@dimen/gap"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingBottom="@dimen/gap">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/HeaderButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            style="@style/Text.Title"
+            android:layout_width="0dp"
+            android:layout_marginStart="24dp"
+            android:layout_weight="1"
+            android:text="@string/roads" />
+
+        <ImageButton
+            android:id="@+id/zoom"
+            style="@style/HeaderButton"
+            android:contentDescription="@string/roads_near"
+            android:src="@drawable/ic_zoom_in" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/roads_map_height"
+        android:layout_marginTop="@dimen/gap"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="@dimen/roads_map_width"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/map"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/roads" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="28dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/percent"
+                    style="@style/Text"
+                    android:includeFontPadding="false"
+                    android:textSize="76sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/line">
+
+                <View
+                    android:id="@+id/progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleX="0"
+                    android:tag="accent" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/driven"
+                style="@style/Text.Secondary"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch_target"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/previous"
+                    style="@style/PlainButton"
+                    android:contentDescription="@string/month_earlier"
+                    android:src="@drawable/ic_prev" />
+
+                <TextView
+                    android:id="@+id/month"
+                    style="@style/Text"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/next"
+                    style="@style/PlainButton"
+                    android:contentDescription="@string/month_later"
+                    android:src="@drawable/ic_next" />
+            </LinearLayout>
+
+            <include android:id="@+id/row_way" layout="@layout/item_value"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/row_cost" layout="@layout/item_value"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/row_count" layout="@layout/item_value"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/row_longest" layout="@layout/item_value"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <include android:id="@+id/row_new" layout="@layout/item_value"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

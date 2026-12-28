@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eine Seite der Musik: Alben als Cover, alles andere als Liste -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ListView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:divider="#1FFFFFFF"
+        android:dividerHeight="1dp"
+        android:fadingEdgeLength="28dp"
+        android:footerDividersEnabled="false"
+        android:headerDividersEnabled="false"
+        android:listSelector="@android:color/transparent"
+        android:paddingStart="24dp"
+        android:requiresFadingEdge="vertical"
+        android:scrollbarStyle="outsideOverlay" />
+
+    <GridView
+        android:id="@+id/grid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:columnWidth="@dimen/cover_album"
+        android:fadingEdgeLength="28dp"
+        android:horizontalSpacing="20dp"
+        android:listSelector="@android:color/transparent"
+        android:numColumns="4"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:requiresFadingEdge="vertical"
+        android:scrollbarStyle="outsideOverlay"
+        android:stretchMode="none"
+        android:verticalSpacing="6dp"
+        android:visibility="gone" />
+</FrameLayout>

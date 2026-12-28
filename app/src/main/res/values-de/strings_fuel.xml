@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel">Tankbuch</string>
+    <string name="fuel_add">+ Tanken</string>
+    <string name="fuel_empty">Noch nichts eingetragen.\nNach dem Tanken auf „+ Tanken“ tippen. Ab der zweiten vollen Füllung stehen hier dein Verbrauch und bei jeder Fahrt die Spritkosten.</string>
+    <string name="fuel_average">Verbrauch je 100 km</string>
+    <string name="fuel_cost">Kosten je 100 km</string>
+    <string name="fuel_price">Preis je Liter zuletzt</string>
+    <string name="fuel_year">Ausgaben %1$d</string>
+    <string name="fuel_km">Kilometerstand</string>
+    <string name="fuel_chart">Verbrauch je Tankfüllung</string>
+    <string name="fuel_need_two">Verbrauch und Spritkosten der Fahrten erscheinen, sobald du zweimal vollgetankt hast.</string>
+    <string name="refuel">Tanken</string>
+    <string name="refuel_liters">Liter</string>
+    <string name="refuel_cost">Bezahlt</string>
+    <string name="refuel_km_estimated">Kilometerstand geschätzt, bitte prüfen</string>
+    <string name="refuel_km_wrong">Kilometerstand passt nicht zu den anderen Einträgen</string>
+    <string name="refuel_per_liter">%1$s je Liter</string>
+    <string name="refuel_full">Vollgetankt</string>
+    <string name="refuel_save">Speichern</string>
+    <string name="refuel_day_before">Tag davor</string>
+    <string name="refuel_day_after">Tag danach</string>
+    <string name="refuel_delete_question">Diesen Tankvorgang endgültig löschen?</string>
+</resources>

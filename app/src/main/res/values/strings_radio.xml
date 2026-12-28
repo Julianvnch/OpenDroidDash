@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mhz_value">%1$s MHz</string>
+    <string name="khz_value">%1$d kHz</string>
+    <string name="radio_line">%1$s  %2$s</string>
+    <string name="radio_off">Radio is off</string>
+    <string name="radio_off_tap">Radio is off. Tap to turn on.</string>
+    <string name="radio_connecting">Radio is starting …</string>
+    <string name="radio_failed">No connection. Tap here to open the original app</string>
+    <string name="radio_seeking">Searching …</string>
+    <string name="radio_save">Save station</string>
+    <string name="radio_save_short">Save</string>
+    <string name="radio_turn_on">Turn radio on</string>
+    <string name="radio_turn_off">Turn radio off</string>
+    <string name="radio_seek_down">Previous station, hold to search</string>
+    <string name="radio_seek_up">Next station, hold to search</string>
+    <string name="radio_styles">Radio view</string>
+    <string name="radio_style_list">List</string>
+    <string name="radio_style_scale">Scale</string>
+    <string name="radio_style_stage">Stage</string>
+    <string name="radio_style_gauge">Gauge</string>
+    <string name="radio_style_classic">Classic</string>
+    <string name="radio_style_pure">Pure</string>
+    <string name="radio_choose_logo">Choose logo</string>
+    <string name="radio_choose_own">Own picture</string>
+    <string name="radio_no_logo">No logo</string>
+    <string name="radio_delete">Delete</string>
+    <string name="radio_done">Done</string>
+    <string name="radio_back_to_logos">Back</string>
+    <string name="radio_own_none">No pictures found.\nPut PNG or JPG files into a folder named “Logos” on the USB stick. The file name becomes the station name.</string>
+</resources>

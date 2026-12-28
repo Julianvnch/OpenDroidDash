@@ -1,0 +1,17 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.hcn.bluetoothservice'
+    compileSdk = 36
+    buildToolsVersion = '36.0.0'
+
+    defaultConfig {
+        applicationId = 'com.hcn.bluetoothservice'
+        minSdk = 21
+        targetSdk = 31
+        versionCode = 1
+        versionName = 'attrappe'
+    }
+}

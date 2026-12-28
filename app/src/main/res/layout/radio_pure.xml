@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pur: nur Logo und Frequenz. Tippen auf das Logo schaltet ein und aus. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <app.opendroiddash.radio.LogoView
+        android:id="@+id/radio_logo"
+        android:layout_width="540dp"
+        android:layout_height="270dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="120dp" />
+
+    <TextView
+        android:id="@+id/radio_number"
+        style="@style/Text"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="418dp"
+        android:includeFontPadding="false"
+        android:textSize="84sp" />
+
+    <TextView
+        android:id="@+id/radio_status"
+        style="@style/Text.Secondary"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="512dp"
+        android:minHeight="40dp"
+        android:gravity="center" />
+    <ImageButton
+        android:id="@+id/radio_previous"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/radio_seek_down"
+        android:padding="20dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_skip_back"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="207dp" />
+
+    <ImageButton
+        android:id="@+id/radio_next"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/radio_seek_up"
+        android:padding="20dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_skip"
+        android:layout_gravity="end"
+        android:layout_marginTop="207dp"
+        android:layout_marginEnd="16dp" />
+</FrameLayout>

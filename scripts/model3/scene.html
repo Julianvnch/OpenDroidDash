@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><!-- Car on the home screen, 928 x 600, transparent. #studio, #black or #paint (mask) -->
+<style>*{margin:0}body{width:928px;height:600px;overflow:hidden}svg{display:block}</style><script>
+const art=location.hash.slice(1),mask=art==='paint';if(mask)document.documentElement.style.background='#000';
+const car=(a='')=>`<image href="${mask?'paint.png':'car.png'}" width="1500" height="686" ${a}/>`;
+document.write(`<svg width="928" height="600" xmlns="http://www.w3.org/2000/svg" color-interpolation-filters="sRGB"><defs>
+<filter id="w4" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="7"/></filter><filter id="w12" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="24"/></filter>
+<filter id="matt"><feGaussianBlur stdDeviation="2.5 4.5"/></filter>
+<radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="630" cy="250" r="400" gradientTransform="matrix(1 0 0 .55 0 112)"><stop stop-color="#dfe6f2" stop-opacity=".20"/><stop offset=".5" stop-color="#dfe6f2" stop-opacity=".07"/><stop offset="1" stop-color="#dfe6f2" stop-opacity="0"/></radialGradient>
+<radialGradient id="floor" gradientUnits="userSpaceOnUse" cx="620" cy="405" r="440" gradientTransform="matrix(1 0 0 .26 0 300)"><stop stop-color="#e3e9f3" stop-opacity=".40"/><stop offset=".45" stop-color="#e3e9f3" stop-opacity=".18"/><stop offset="1" stop-color="#e3e9f3" stop-opacity="0"/></radialGradient>
+<linearGradient id="away" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="900"><stop stop-color="#fff" stop-opacity=".46"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="mirror" maskUnits="userSpaceOnUse" x="0" y="500" width="1600" height="600"><rect y="500" width="1600" height="600" fill="url(#away)"/></mask>
+<clipPath id="nose"><rect width="700" height="700"/></clipPath><clipPath id="flank"><rect x="700" width="800" height="700"/></clipPath></defs>
+${art==='studio'?'<rect width="928" height="600" fill="url(#wall)"/><rect y="250" width="928" height="350" fill="url(#floor)"/>':''}
+<g transform="translate(330.5 150) scale(.397)">
+<g mask="url(#mirror)"><g filter="url(#matt)"><g transform="matrix(1 .27 0 -1 0 1119)">${car('clip-path="url(#nose)"')}</g><g transform="matrix(1 -.2626 0 -1 0 1492)">${car('clip-path="url(#flank)"')}</g></g></g>
+${mask?'':`<path d="M70 560L600 660L760 668L1420 580L1440 520L820 540L300 520Z" fill="#000" fill-opacity=".8" filter="url(#w12)"/>
+<path d="M130 570L330 596L600 640L700 660L820 590L1280 540L1370 572L1400 540L1200 500L300 540Z" fill="#000" filter="url(#w4)"/>
+<g fill="#000" filter="url(#w4)"><ellipse cx="700" cy="655" rx="80" ry="8" transform="rotate(-5 700 655)"/><ellipse cx="1356" cy="569" rx="64" ry="7" transform="rotate(-5 1356 569)"/></g>`}
+${mask?'<image href="car.png" width="1500" height="686" style="filter:brightness(0)"/>':''}${car(mask?'style="mix-blend-mode:screen"':'')}</g></svg>`)</script>

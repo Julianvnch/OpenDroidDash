@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Hier setzt RadioActivity die gewählte Ansicht ein. -->
+    <FrameLayout
+        android:id="@+id/radio_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <include
+        layout="@layout/radio_header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_marginEnd="32dp" />
+</FrameLayout>

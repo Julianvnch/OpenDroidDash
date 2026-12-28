@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erste Zeile der Titel -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="92dp">
+
+    <LinearLayout
+        android:id="@+id/shuffle_all"
+        style="@style/Tile"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="34dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_shuffle_plain" />
+
+        <TextView
+            style="@style/Text"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/shuffle_all" />
+
+        <TextView
+            android:id="@+id/song_count"
+            style="@style/Text.Secondary" />
+    </LinearLayout>
+</FrameLayout>

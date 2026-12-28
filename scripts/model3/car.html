@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset="utf-8"><!-- Turns the daylight photo into a silver car in a dark studio. Output: car.png, 1500 x 686 -->
+<style>*{margin:0}svg{display:block}</style><script src="shapes.js"></script><script>
+const T=(t)=>['R','G','B'].map(c=>`<feFunc${c} type="table" tableValues="${t}"/>`).join('');
+document.write(`<svg width="1500" height="686" xmlns="http://www.w3.org/2000/svg" color-interpolation-filters="sRGB"><defs>
+<filter id="e"><feMorphology operator="erode" radius="1.4"/><feGaussianBlur stdDeviation=".5"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="14"/></filter><filter id="soft2"><feGaussianBlur stdDeviation="5"/></filter><filter id="soft3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter><filter id="b"><feGaussianBlur stdDeviation="1"/></filter>
+<filter id="silver"><feColorMatrix type="saturate" values=".06"/><feComponentTransfer>${T('0 .02 .04 .08 .13 .20 .29 .41 .56 .73 .92')}</feComponentTransfer></filter>
+<filter id="dark"><feColorMatrix type="saturate" values=".55"/><feComponentTransfer>${T('0 .04 .10 .17 .26 .36 .47 .58 .69 .80 .9')}</feComponentTransfer></filter>
+<mask id="car" style="mask-type:alpha"><g filter="url(#e)"><image href="source.png" width="1500" height="686"/></g></mask>
+<clipPath id="line">${path('outline')}</clipPath>
+<mask id="paint"><image href="paint.png" width="1500" height="686"/></mask>
+<clipPath id="g">${path('glass')}</clipPath><clipPath id="s">${path('side')}</clipPath>
+<linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="560" y1="250" x2="760" y2="60"><stop stop-color="#0c0e11"/><stop offset=".6" stop-color="#15181d"/><stop offset="1" stop-color="#23282f"/></linearGradient>
+<linearGradient id="sl" gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="246"><stop stop-color="#22272e"/><stop offset=".5" stop-color="#101317"/><stop offset="1" stop-color="#090a0c"/></linearGradient>
+<linearGradient id="low" gradientUnits="userSpaceOnUse" x1="1000" y1="330" x2="1020" y2="560"><stop stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></linearGradient>
+<linearGradient id="nose" gradientUnits="userSpaceOnUse" x1="300" y1="380" x2="290" y2="590"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="1180" y1="0" x2="1460" y2="0"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+</defs><g clip-path="url(#line)"><g mask="url(#car)">
+<image href="source.png" width="1500" height="686" filter="url(#dark)"/>
+<g mask="url(#paint)"><image href="source.png" width="1500" height="686" filter="url(#silver)"/>
+ <!-- the tree reflections on the bonnet give way to one calm light -->
+ <path d="M125 345L170 290L250 250L380 238L760 252L640 278L540 305L395 358L330 366L140 352Z" fill="#8d9299" fill-opacity=".62" filter="url(#soft2)"/>
+ <path d="M210 285L390 246L700 256L560 284L420 318L260 330Z" fill="#fff" fill-opacity=".38" filter="url(#soft)"/>
+ <rect x="700" y="300" width="800" height="300" fill="url(#low)"/><rect y="370" width="640" height="230" fill="url(#nose)"/><rect x="1180" width="300" height="600" fill="url(#back)"/>
+ <path d="M640 300L860 262L1140 246L1330 226L1400 236L1330 262L1140 284L860 300L660 330Z" fill="#fff" fill-opacity=".42" filter="url(#soft)"/>
+ <path d="M80 392L250 392L360 412L560 404L580 420L400 440L250 420L90 420Z" fill="#fff" fill-opacity=".22" filter="url(#soft)"/></g>
+<g clip-path="url(#g)">${path('glass','fill="url(#gl)" fill-opacity=".95"')}
+ <path d="M640 86L1000 58L1100 70L960 104L900 150L820 120L700 112Z" fill="#cfd8e6" fill-opacity=".20" filter="url(#soft)"/><path d="M470 240L620 96L700 80L600 244Z" fill="#cfd8e6" fill-opacity=".10" filter="url(#soft)"/>
+ <path d="M560 119Q720 92 948 110" stroke="#000" stroke-opacity=".55" stroke-width="4" fill="none" filter="url(#b)"/></g>
+<g clip-path="url(#s)">${path('side','fill="url(#sl)" fill-opacity=".9"')}<path d="M900 200L1010 100L1080 96L960 240Z M1150 220L1190 96L1230 110L1210 222Z" fill="#cfd8e6" fill-opacity=".10" filter="url(#soft)"/>${path('pillar','fill="#0a0b0d"')}</g>
+<g mask="url(#paint)"><clipPath id="m">${path('mirror')}</clipPath><image href="source.png" width="1500" height="686" filter="url(#silver)" clip-path="url(#m)"/></g>
+<!-- LED strip -->
+<path d="M396 366Q470 362 545 338Q585 322 612 300" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/><path d="M396 366Q470 362 545 338Q585 322 612 300" fill="none" stroke="#dfe9ff" stroke-opacity=".55" stroke-width="9" filter="url(#soft2)"/>
+<path d="M84 348Q104 318 150 283" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+</g></g></svg>`)</script>

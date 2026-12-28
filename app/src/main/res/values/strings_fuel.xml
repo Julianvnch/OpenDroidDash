@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel">Fuel log</string>
+    <string name="fuel_add">+ Refuel</string>
+    <string name="fuel_empty">Nothing here yet.\nTap “+ Refuel” after filling up. From the second full tank on you see your consumption here and the fuel cost of every trip.</string>
+    <string name="fuel_average">Consumption per 100 km</string>
+    <string name="fuel_cost">Cost per 100 km</string>
+    <string name="fuel_price">Last price per litre</string>
+    <string name="fuel_year">Spent in %1$d</string>
+    <string name="fuel_km">Odometer</string>
+    <string name="fuel_chart">Consumption per tank</string>
+    <string name="fuel_need_two">Consumption and trip costs appear once you have filled up twice.</string>
+    <string name="refuel">Refuel</string>
+    <string name="refuel_liters">Litres</string>
+    <string name="refuel_cost">Paid</string>
+    <string name="refuel_km_estimated">Odometer estimated, please check</string>
+    <string name="refuel_km_wrong">Odometer does not match the other entries</string>
+    <string name="refuel_per_liter">%1$s per litre</string>
+    <string name="refuel_full">Full tank</string>
+    <string name="refuel_save">Save</string>
+    <string name="refuel_day_before">Day before</string>
+    <string name="refuel_day_after">Day after</string>
+    <string name="refuel_delete_question">Delete this refuel for good?</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tippen springt zum nächsten gespeicherten Sender, langes Drücken sucht -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="108dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/radio_previous"
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/radio_seek_down"
+        android:padding="16dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_skip_back" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <ImageButton
+        android:id="@+id/radio_power"
+        android:layout_width="108dp"
+        android:layout_height="108dp"
+        android:background="@drawable/radio_power"
+        android:contentDescription="@string/radio_turn_on"
+        android:padding="26dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_power"
+        android:tint="@color/radio_power_icon" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <ImageButton
+        android:id="@+id/radio_next"
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/radio_seek_up"
+        android:padding="16dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_skip" />
+</LinearLayout>

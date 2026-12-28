@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/HeaderButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            style="@style/Text.Title"
+            android:layout_marginStart="24dp"
+            android:text="@string/refuel" />
+
+        <TextView
+            android:id="@+id/refuel_hint"
+            style="@style/Text.Secondary"
+            android:layout_width="0dp"
+            android:layout_marginStart="24dp"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:maxLines="2"
+            android:textColor="@color/text" />
+
+        <ImageButton
+            android:id="@+id/refuel_delete"
+            style="@style/HeaderButton"
+            android:layout_marginStart="24dp"
+            android:contentDescription="@string/delete"
+            android:src="@drawable/ic_delete"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="500dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="104dp"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/refuel_km"
+            layout="@layout/refuel_row"
+            android:layout_width="match_parent"
+            android:layout_height="80dp" />
+
+        <include
+            android:id="@+id/refuel_liters"
+            layout="@layout/refuel_row"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="12dp" />
+
+        <include
+            android:id="@+id/refuel_cost"
+            layout="@layout/refuel_row"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/day_before"
+                style="@style/HeaderButton"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/refuel_day_before"
+                android:src="@drawable/ic_prev" />
+
+            <TextView
+                android:id="@+id/refuel_day"
+                style="@style/Text"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:gravity="center" />
+
+            <ImageButton
+                android:id="@+id/day_after"
+                style="@style/HeaderButton"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/refuel_day_after"
+                android:src="@drawable/ic_next" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/refuel_full"
+            style="@style/Tile"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp">
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/refuel_full" />
+
+            <ImageView
+                android:id="@+id/refuel_check"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_check" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="363dp"
+        android:layout_height="448dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="104dp"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:orientation="vertical">
+
+        <app.opendroiddash.ui.KeyPad
+            android:id="@+id/keys"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/refuel_save"
+            style="@style/Tile"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="@string/refuel_save"
+            android:textColor="@color/text"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Rückfrage vor dem Löschen -->
+    <FrameLayout
+        android:id="@+id/confirm"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="560dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@null"
+            android:clickable="true"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:tag="tile">
+
+            <TextView
+                style="@style/Text"
+                android:layout_width="match_parent"
+                android:gravity="center"
+                android:maxLines="2"
+                android:text="@string/refuel_delete_question" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/confirm_no"
+                    style="@style/ActionButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/cancel" />
+
+                <Button
+                    android:id="@+id/confirm_yes"
+                    style="@style/ActionButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/gap"
+                    android:layout_weight="1"
+                    android:text="@string/delete" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

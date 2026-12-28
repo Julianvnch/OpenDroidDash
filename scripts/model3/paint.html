@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><!-- White where the paint is. Output: paint.png, 1500 x 686 -->
+<style>*{margin:0}svg{display:block}body{background:#000}</style><script src="shapes.js"></script><script>
+document.write(`<svg width="1500" height="686" xmlns="http://www.w3.org/2000/svg"><defs><filter id="b"><feGaussianBlur stdDeviation="1"/></filter>
+<filter id="e"><feMorphology operator="erode" radius="1.2"/></filter>
+<mask id="car" style="mask-type:alpha"><image href="source.png" width="1500" height="686" filter="url(#e)"/></mask></defs>
+<g mask="url(#car)"><g filter="url(#b)">${path('outline','fill="#fff"')}
+${['glass','near','far','plate','fog','grille','badge','tail','front','rear'].map(n=>path(n,'fill="#000"')).join('')}
+<path d="M394 228L452 176L556 110L655 78L760 64L900 55L1040 58L1096 66" fill="none" stroke="#000" stroke-width="12"/>
+${path('side','fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"')}<path d="M845 247L905 247L986 243L986 252L870 262L842 262Z" fill="#000"/>
+${path('mirror','fill="#fff"')}</g></g></svg>`)</script>

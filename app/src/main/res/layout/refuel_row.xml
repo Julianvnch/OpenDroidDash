@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eingabefeld: Name links, Wert rechts -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Tile"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="22dp"
+    android:paddingEnd="22dp">
+
+    <TextView
+        android:id="@+id/refuel_name"
+        style="@style/Text.Secondary"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:maxLines="2" />
+
+    <TextView
+        android:id="@+id/refuel_value"
+        style="@style/Text"
+        android:layout_marginStart="12dp"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+</LinearLayout>

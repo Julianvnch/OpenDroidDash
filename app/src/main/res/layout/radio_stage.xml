@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bühne: Senderkarten zum Durchwischen -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <app.opendroiddash.radio.StageView
+        android:id="@+id/radio_dial"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:layout_marginTop="108dp" />
+
+    <TextView
+        android:id="@+id/radio_line"
+        style="@style/Text"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="376dp"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/radio_status"
+        style="@style/Text.Secondary"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="376dp"
+        android:minHeight="40dp"
+        android:gravity="center" />
+
+    <include
+        layout="@layout/radio_controls"
+        android:layout_width="match_parent"
+        android:layout_height="108dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="236dp"
+        android:layout_marginEnd="236dp"
+        android:layout_marginBottom="20dp" />
+</FrameLayout>

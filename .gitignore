@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+*.jks
+*.keystore
+keystore.properties
+/dist/
+
+# Eigene Werte: Kennzeichen, Wohnort, Sender, Fotos. Nie hochladen.
+/personal/
+
+# Eigene Einstellungen von Claude Code
+.claude/settings.local.json

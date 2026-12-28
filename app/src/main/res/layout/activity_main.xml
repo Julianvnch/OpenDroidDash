@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <app.opendroiddash.ui.AmbientView
+        android:id="@+id/ambient"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:id="@+id/scene"
+        android:layout_width="928dp"
+        android:layout_height="600dp"
+        android:layout_gravity="top|end"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <!-- Karte statt Auto, nach Wischen -->
+    <FrameLayout
+        android:id="@+id/map_page"
+        android:layout_width="match_parent"
+        android:layout_height="456dp"
+        android:visibility="invisible">
+
+        <app.opendroiddash.map.LiveMapView
+            android:id="@+id/map"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/live_map" />
+    </FrameLayout>
+
+    <!-- Alles außer dem Auto, damit es nach der Begrüßung gemeinsam erscheinen kann -->
+    <FrameLayout
+        android:id="@+id/start_controls"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextClock
+            style="@style/Text.Secondary"
+            android:layout_marginStart="42dp"
+            android:layout_marginTop="24dp"
+            android:format12Hour="@string/clock_date"
+            android:format24Hour="@string/clock_date" />
+
+        <app.opendroiddash.speed.SpeedView
+            android:id="@+id/speed"
+            android:layout_width="400dp"
+            android:layout_height="184dp"
+            android:layout_marginStart="38dp"
+            android:layout_marginTop="70dp" />
+
+        <!-- Straße am Standort, höchstens bis zum Wagen -->
+        <app.opendroiddash.street.StreetView
+            android:id="@+id/street_box"
+            android:layout_width="292dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="42dp"
+            android:layout_marginTop="268dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/street"
+                style="@style/Text"
+                android:lineSpacingMultiplier="0.92"
+                android:maxLines="2"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/street_plate"
+                style="@style/Text"
+                android:layout_marginBottom="6dp"
+                android:paddingStart="14dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="2dp"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/street_number"
+                    style="@style/Text"
+                    android:layout_marginEnd="10dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/street_place"
+                    style="@style/Text.Secondary" />
+            </LinearLayout>
+        </app.opendroiddash.street.StreetView>
+
+        <!-- Laufende Fahrt, öffnet die Seite Fahrten -->
+        <LinearLayout
+            android:id="@+id/trip_row"
+            android:layout_width="292dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="42dp"
+            android:layout_marginTop="386dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:alpha="0.75"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_trips" />
+
+            <TextView
+                android:id="@+id/trip_text"
+                style="@style/Text.Secondary"
+                android:layout_marginStart="10dp"
+                android:text="@string/trips" />
+        </LinearLayout>
+
+        <!-- Auto oder Karte -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="3dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="137dp"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/mark_car"
+                android:layout_width="24dp"
+                android:layout_height="match_parent"
+                android:background="@color/text" />
+
+            <View
+                android:id="@+id/mark_map"
+                android:layout_width="24dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:background="@color/text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="104dp"
+            android:layout_gravity="bottom"
+            android:layout_margin="@dimen/screen_padding"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/field_large"
+                layout="@layout/view_field"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/field_middle"
+                layout="@layout/view_field"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/field_small"
+                layout="@layout/view_field"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/gap"
+                android:layout_weight="1" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <app.opendroiddash.car.GreetingView
+        android:id="@+id/greeting"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+</FrameLayout>

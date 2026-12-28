@@ -1,0 +1,17 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.autochips.bluetooth'
+    compileSdk = 36
+    buildToolsVersion = '36.0.0'
+
+    defaultConfig {
+        applicationId = 'com.autochips.bluetooth'
+        minSdk = 21
+        targetSdk = 31
+        versionCode = 1
+        versionName = 'attrappe'
+    }
+}

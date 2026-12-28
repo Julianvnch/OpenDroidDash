@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mhz_value">%1$s MHz</string>
+    <string name="khz_value">%1$d kHz</string>
+    <string name="radio_line">%1$s  %2$s</string>
+    <string name="radio_off">Radio ist aus</string>
+    <string name="radio_off_tap">Radio ist aus. Tippen schaltet ein.</string>
+    <string name="radio_connecting">Radio startet …</string>
+    <string name="radio_failed">Keine Verbindung. Hier tippen: Funk öffnen</string>
+    <string name="radio_seeking">Suche läuft …</string>
+    <string name="radio_save">Sender speichern</string>
+    <string name="radio_save_short">Speichern</string>
+    <string name="radio_turn_on">Radio einschalten</string>
+    <string name="radio_turn_off">Radio ausschalten</string>
+    <string name="radio_seek_down">Voriger Sender, lang drücken sucht</string>
+    <string name="radio_seek_up">Nächster Sender, lang drücken sucht</string>
+    <string name="radio_styles">Radio-Ansicht</string>
+    <string name="radio_style_list">Liste</string>
+    <string name="radio_style_scale">Skala</string>
+    <string name="radio_style_stage">Bühne</string>
+    <string name="radio_style_gauge">Instrument</string>
+    <string name="radio_style_classic">Klassik</string>
+    <string name="radio_style_pure">Pur</string>
+    <string name="radio_choose_logo">Logo wählen</string>
+    <string name="radio_choose_own">Eigenes Bild</string>
+    <string name="radio_no_logo">Ohne Logo</string>
+    <string name="radio_delete">Löschen</string>
+    <string name="radio_done">Fertig</string>
+    <string name="radio_back_to_logos">Zurück</string>
+    <string name="radio_own_none">Keine Bilder gefunden.\nLege PNG- oder JPG-Dateien in einen Ordner „Logos“ auf dem USB-Stick. Der Dateiname wird zum Sendernamen.</string>
+</resources>

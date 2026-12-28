@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup">Datensicherung</string>
+    <string name="backup_row">Datensicherung auf USB-Stick</string>
+    <string name="backup_now">Zurzeit auf dem Radio</string>
+    <string name="backup_contents">Dazu „Meine Straßen“, Radiosender mit Logos, Lieblingskontakte und alle Einstellungen.</string>
+    <string name="backup_save">Auf den Stick sichern</string>
+    <string name="backup_found">Zurückholen vom Stick</string>
+    <string name="backup_none">Noch keine Sicherung</string>
+    <string name="backup_ready">Stick erkannt</string>
+    <string name="backup_no_stick">Kein USB-Stick erkannt. Bitte einstecken.</string>
+    <string name="backup_running">Einen Moment, Stick stecken lassen …</string>
+    <string name="backup_saved">Gesichert. Der Stick kann raus.</string>
+    <string name="backup_failed">Das Sichern hat nicht geklappt. Ist der Stick voll oder schreibgeschützt?</string>
+    <string name="backup_broken">Diese Sicherung ist beschädigt. Auf dem Radio wurde nichts geändert.</string>
+    <string name="backup_warning">Vor dem Deinstallieren von OpenDroidDash den Stick abziehen, sonst löscht Android auch die Sicherungen.</string>
+    <string name="backup_question">Den Stand „%1$s“ zurückholen?\nEinstellungen werden ersetzt, neuere Fahrten und Tankfüllungen bleiben.</string>
+    <string name="backup_restore">Zurückholen</string>
+    <plurals name="backup_trips">
+        <item quantity="one">%d Fahrt</item>
+        <item quantity="other">%d Fahrten</item>
+    </plurals>
+    <plurals name="backup_refuels">
+        <item quantity="one">%d Tankfüllung</item>
+        <item quantity="other">%d Tankfüllungen</item>
+    </plurals>
+</resources>

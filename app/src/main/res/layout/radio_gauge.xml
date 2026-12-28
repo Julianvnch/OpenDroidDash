@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instrument: Rundinstrument mit Logos am Ring -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <app.opendroiddash.radio.GaugeView
+        android:id="@+id/radio_dial"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <app.opendroiddash.radio.LogoView
+        android:id="@+id/radio_logo"
+        android:layout_width="184dp"
+        android:layout_height="98dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="240dp" />
+
+    <TextView
+        android:id="@+id/radio_number"
+        style="@style/Text"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="342dp"
+        android:includeFontPadding="false"
+        android:textSize="58sp" />
+
+    <TextView
+        android:id="@+id/radio_status"
+        style="@style/Text.Secondary"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="400dp"
+        android:minHeight="40dp"
+        android:gravity="center"
+        android:maxWidth="250dp"
+        android:textSize="22sp" />
+
+    <include
+        layout="@layout/radio_controls"
+        android:layout_width="match_parent"
+        android:layout_height="108dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="236dp"
+        android:layout_marginEnd="236dp"
+        android:layout_marginBottom="18dp" />
+</FrameLayout>

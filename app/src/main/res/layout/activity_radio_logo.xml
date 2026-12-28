@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        layout="@layout/radio_header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_marginEnd="32dp" />
+
+    <app.opendroiddash.radio.LogoView
+        android:id="@+id/radio_logo"
+        android:layout_width="300dp"
+        android:layout_height="204dp"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginTop="112dp"
+        android:tag="card" />
+
+    <TextView
+        android:id="@+id/radio_name"
+        style="@style/Text"
+        android:layout_width="310dp"
+        android:layout_marginStart="26dp"
+        android:layout_marginTop="324dp"
+        android:textSize="36sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/radio_mhz"
+        style="@style/Text"
+        android:layout_width="310dp"
+        android:layout_marginStart="26dp"
+        android:layout_marginTop="370dp"
+        android:alpha="0.8" />
+
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="@dimen/touch_target"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/screen_padding"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/logo_delete"
+            style="@style/Tile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/radio_delete"
+            android:textColor="@color/text"
+            android:textSize="26sp" />
+
+        <TextView
+            android:id="@+id/logo_done"
+            style="@style/Tile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/radio_done"
+            android:textColor="@color/text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="352dp"
+        android:layout_marginTop="112dp"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/screen_padding"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/logo_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/logo_hint"
+        style="@style/Text.Secondary"
+        android:layout_width="match_parent"
+        android:layout_marginStart="352dp"
+        android:layout_marginTop="270dp"
+        android:layout_marginEnd="@dimen/screen_padding"
+        android:gravity="center"
+        android:maxLines="6"
+        android:text="@string/radio_own_none"
+        android:visibility="gone" />
+</FrameLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup">Backup</string>
+    <string name="backup_row">Backup to USB stick</string>
+    <string name="backup_now">Currently on this device</string>
+    <string name="backup_contents">Plus “My roads”, radio stations with logos, favourites and all settings.</string>
+    <string name="backup_save">Back up to the stick</string>
+    <string name="backup_found">Restore from the stick</string>
+    <string name="backup_none">No backup yet</string>
+    <string name="backup_ready">Stick detected</string>
+    <string name="backup_no_stick">No USB stick detected. Please plug one in.</string>
+    <string name="backup_running">One moment, leave the stick in …</string>
+    <string name="backup_saved">Backed up. You can remove the stick.</string>
+    <string name="backup_failed">The backup failed. Is the stick full or write-protected?</string>
+    <string name="backup_broken">This backup is damaged. Nothing was changed on the device.</string>
+    <string name="backup_warning">Remove the stick before uninstalling OpenDroidDash, otherwise Android deletes the backups too.</string>
+    <string name="backup_question">Restore “%1$s”?\nSettings are replaced, newer trips and refuels stay.</string>
+    <string name="backup_restore">Restore</string>
+    <plurals name="backup_trips">
+        <item quantity="one">%d trip</item>
+        <item quantity="other">%d trips</item>
+    </plurals>
+    <plurals name="backup_refuels">
+        <item quantity="one">%d refuel</item>
+        <item quantity="other">%d refuels</item>
+    </plurals>
+</resources>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eine Seite des Telefons; sichtbar ist immer nur einer der Abschnitte. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include layout="@layout/section_dial" />
+
+    <FrameLayout
+        android:id="@+id/section_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <ListView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="#1FFFFFFF"
+            android:dividerHeight="1dp"
+            android:fadingEdgeLength="28dp"
+            android:headerDividersEnabled="true"
+            android:listSelector="@android:color/transparent"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:requiresFadingEdge="vertical"
+            android:scrollbarStyle="outsideOverlay" />
+    </FrameLayout>
+
+    <include layout="@layout/section_phone_music" />
+
+    <include layout="@layout/section_devices" />
+
+    <LinearLayout
+        android:id="@+id/section_message"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/gap"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/message"
+            style="@style/Text"
+            android:layout_width="660dp"
+            android:gravity="center"
+            android:maxLines="3"
+            android:textColor="@color/text_secondary" />
+
+        <Button
+            android:id="@+id/message_action"
+            style="@style/ActionButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" />
+    </LinearLayout>
+</FrameLayout>

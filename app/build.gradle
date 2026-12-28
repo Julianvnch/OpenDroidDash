@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'app.opendroiddash'
+    compileSdk = 36
+    buildToolsVersion = '36.0.0'
+
+    defaultConfig {
+        applicationId = 'app.opendroiddash'
+        // Android 5.0: Autoradios melden oft eine neuere Version, als sie wirklich haben.
+        minSdk = 21
+        targetSdk = 31
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // Die APK wird mit dem lokalen Debug-Schlüssel signiert (~/.android/debug.keystore).
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    // Eigene Werte, Bilder und Karte liegen in personal/ und überschreiben die Vorgaben aus app/src/main.
+    // Der Ordner steht in .gitignore: Kennzeichen, Wohnort und Sender bleiben auf dem eigenen Rechner.
+    sourceSets {
+        [debug, release].each {
+            it.res.srcDir rootProject.file('personal/res')
+            it.assets.srcDir rootProject.file('personal/assets')
+        }
+    }
+
+    // Die Straßenkarte wird direkt aus der APK gelesen.
+    androidResources {
+        noCompress 'bin'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError = true
+        // Kein Play-Store-Vertrieb, targetSdk ist bewusst auf die Radio-Plattform abgestimmt.
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+    }
+}
+
+// Die App selbst hat keine Laufzeit-Abhängigkeiten.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

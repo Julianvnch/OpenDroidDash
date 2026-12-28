@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eigene Senderlogos stehen nur als Name in personal.xml. Ohne diesen Eintrag entfernt sie der Release-Build. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/logo_*" />

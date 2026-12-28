@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingTop="@dimen/gap"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingBottom="@dimen/gap">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/HeaderButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="@dimen/gap"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.Title"
+                android:includeFontPadding="false"
+                android:text="@string/equalizer" />
+
+            <TextView
+                android:id="@+id/state"
+                style="@style/Text.Secondary"
+                android:layout_marginTop="2dp"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <include android:id="@+id/scope_all" layout="@layout/item_tab"
+            android:layout_width="130dp" android:layout_height="match_parent" />
+
+        <include android:id="@+id/scope_music" layout="@layout/item_tab"
+            android:layout_width="160dp" android:layout_height="match_parent"
+            android:layout_marginStart="10dp" />
+
+        <ImageButton
+            android:id="@+id/power"
+            style="@style/HeaderButton"
+            android:layout_width="100dp"
+            android:layout_marginStart="32dp"
+            android:src="@drawable/ic_power" />
+    </LinearLayout>
+
+    <app.opendroiddash.sound.CurveView
+        android:id="@+id/curve"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/gap"
+        android:layout_marginBottom="@dimen/gap"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:id="@+id/presets"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target"
+        android:baselineAligned="false"
+        android:orientation="horizontal" />
+</LinearLayout>

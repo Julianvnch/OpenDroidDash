@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kontakt, Anruf oder Gerät -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    android:background="@drawable/bg_flat"
+    android:descendantFocusability="blocksDescendants"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/bg_avatar">
+
+        <TextView
+            android:id="@+id/phone_initials"
+            style="@style/Text"
+            android:layout_gravity="center"
+            android:textSize="24sp" />
+
+        <ImageView
+            android:id="@+id/phone_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/phone_name"
+            style="@style/Text"
+            android:layout_width="match_parent"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/phone_details"
+            style="@style/Text.Secondary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="2dp"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/phone_time"
+        style="@style/Text.Secondary"
+        android:layout_marginEnd="32dp" />
+
+    <ImageView
+        android:id="@+id/phone_star"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="28dp"
+        android:background="@drawable/bg_flat"
+        android:clickable="true"
+        android:focusable="false"
+        android:padding="20dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/phone_remove"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_flat"
+        android:clickable="true"
+        android:contentDescription="@string/delete"
+        android:focusable="false"
+        android:minWidth="@dimen/touch_target"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/phone_remove_icon"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="center"
+            android:alpha="0.6"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_delete" />
+
+        <TextView
+            android:id="@+id/phone_remove_text"
+            style="@style/Text"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_hang_up"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="@string/delete"
+            android:textSize="24sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

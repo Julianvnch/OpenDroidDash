@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car">My car</string>
+    <string name="car_plate">Number plate</string>
+    <string name="car_plate_change">Change number plate</string>
+    <!-- The license of the photo requires this line, see CREDITS.md -->
+    <string name="photo_credit">Model 3 photo: Vauxford, Wikimedia Commons, CC BY-SA 4.0, edited</string>
+    <string name="shape_previous">Previous shape</string>
+    <string name="shape_next">Next shape</string>
+    <string name="shape_model3">Tesla Model 3</string>
+    <string name="shape_city">City car</string>
+    <string name="shape_hatch">Hatchback</string>
+    <string name="shape_sedan">Sedan</string>
+    <string name="shape_suv">SUV</string>
+    <string name="shape_van">Van</string>
+    <string name="car_silver">Silver</string>
+    <string name="car_white">White</string>
+    <string name="car_grey">Grey</string>
+    <string name="car_black">Black</string>
+    <string name="car_red">Red</string>
+    <string name="car_blue">Blue</string>
+    <string name="car_yellow">Yellow</string>
+    <string name="car_green">Green</string>
+    <string name="car_change">Change</string>
+    <string name="greeting">Drive safely</string>
+    <string name="greeting_switch">Greeting at start</string>
+    <string name="greeting_on">On</string>
+    <string name="greeting_off">Off</string>
+    <string name="done">Done</string>
+    <string name="key_next">Next</string>
+    <!-- Keys for the number plate, &gt; and &lt; are next and delete -->
+    <string-array name="plate_keys">
+        <item>1 2 3 4 5 6 7 8 9 0</item>
+        <item>Q W E R T Y U I O P Ü</item>
+        <item>A S D F G H J K L Ö Ä</item>
+        <item>Z X C V B N M &gt; &lt;</item>
+    </string-array>
+</resources>

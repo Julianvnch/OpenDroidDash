@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kopf aller Radio-Seiten -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/touch_target"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/back"
+        style="@style/HeaderButton"
+        android:contentDescription="@string/back"
+        android:src="@drawable/ic_back" />
+
+    <TextView
+        android:id="@+id/radio_title"
+        style="@style/Text"
+        android:layout_marginStart="24dp"
+        android:text="@string/radio"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/radio_styles"
+        style="@style/HeaderButton"
+        android:layout_marginStart="28dp"
+        android:contentDescription="@string/radio_styles"
+        android:src="@drawable/ic_layout"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/radio_save"
+        style="@style/HeaderButton"
+        android:layout_marginStart="@dimen/gap"
+        android:contentDescription="@string/radio_save"
+        android:src="@drawable/ic_plus"
+        android:visibility="gone" />
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <app.opendroiddash.speed.SpeedView
+        android:id="@+id/speed"
+        android:layout_width="250dp"
+        android:layout_height="match_parent" />
+</LinearLayout>

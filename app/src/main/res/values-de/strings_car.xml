@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car">Mein Auto</string>
+    <string name="car_plate">Kennzeichen</string>
+    <string name="car_plate_change">Kennzeichen ändern</string>
+    <string name="photo_credit">Foto des Model 3: Vauxford, Wikimedia Commons, CC BY-SA 4.0, bearbeitet</string>
+    <string name="shape_previous">Vorige Form</string>
+    <string name="shape_next">Nächste Form</string>
+    <string name="shape_model3">Tesla Model 3</string>
+    <string name="shape_city">Kleinwagen</string>
+    <string name="shape_hatch">Kompakt</string>
+    <string name="shape_sedan">Limousine</string>
+    <string name="shape_suv">SUV</string>
+    <string name="shape_van">Van</string>
+    <!-- Tasten für das Kennzeichen, &gt; und &lt; sind Weiter und Löschen -->
+    <string-array name="plate_keys">
+        <item>1 2 3 4 5 6 7 8 9 0</item>
+        <item>Q W E R T Z U I O P Ü</item>
+        <item>A S D F G H J K L Ö Ä</item>
+        <item>Y X C V B N M &gt; &lt;</item>
+    </string-array>
+    <string name="car_silver">Silber</string>
+    <string name="car_white">Weiß</string>
+    <string name="car_grey">Grau</string>
+    <string name="car_black">Schwarz</string>
+    <string name="car_red">Rot</string>
+    <string name="car_blue">Blau</string>
+    <string name="car_yellow">Gelb</string>
+    <string name="car_green">Grün</string>
+    <string name="car_change">Ändern</string>
+    <string name="greeting">Gute Fahrt</string>
+    <string name="greeting_switch">Begrüßung beim Start</string>
+    <string name="greeting_on">Ein</string>
+    <string name="greeting_off">Aus</string>
+    <string name="done">Fertig</string>
+    <string name="key_next">Weiter</string>
+</resources>
